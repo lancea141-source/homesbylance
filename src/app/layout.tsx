@@ -29,7 +29,8 @@ export const metadata: Metadata = {
   },
   description:
     "Lance Anderson, Realtor (URE/WFRMLS), Traverse Mountain & Lehi, Utah. Hyperlocal market data, neighborhood walkthroughs, and the guy who actually knows Utah.",
-  alternates: { canonical: "/" },
+  // v0.6: no root canonical — it was inherited by every page and pointed them all at
+  // the homepage. Pages that need one set their own; alternate hosts 301 instead.
 };
 
 const schema = {

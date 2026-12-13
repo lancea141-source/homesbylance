@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
       },
       // v0.6: every alternate host 301s to the canonical localwithlance.com
       // (backup for the Vercel domain-level redirect).
-      ...["homesbylance.com", "www.homesbylance.com", "www.localwithlance.com"].map((host) => ({
+      ...["homesbylance.com", "www.homesbylance.com", "www.localwithlance.com", "homesbylance.vercel.app"].map((host) => ({
         source: "/:path*",
         has: [{ type: "host" as const, value: host }],
         destination: "https://localwithlance.com/:path*",
