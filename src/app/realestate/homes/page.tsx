@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import LeadForm from "@/components/LeadForm";
 
 export const metadata: Metadata = {
   title: "Search Homes",
@@ -11,8 +12,8 @@ export default function Homes() {
       <p className="uppercase tracking-[0.2em] text-xs font-semibold text-olive mb-2">Search Homes</p>
       <h1 className="font-display text-4xl sm:text-5xl text-navy mb-6">Find Your Home</h1>
       <p className="text-lg text-navy/75 leading-relaxed mb-8">
-        Full IDX search is coming directly to this page, powered by Lance&apos;s own MLS API
-        access. In the meantime, search live URE / WFRMLS listings below.
+        Search every live listing on UtahRealEstate.com, the official URE / WFRMLS feed. Want
+        new Traverse Mountain or Lehi listings sent to you before they get picked over? Tell Lance below.
       </p>
       <a
         href="https://www.utahrealestate.com/"
@@ -22,6 +23,10 @@ export default function Homes() {
       >
         Search on UtahRealEstate.com &rarr;
       </a>
+      <div className="mt-14">
+        <h2 className="font-display text-2xl text-navy mb-5">Get new listings first</h2>
+        <LeadForm source="homes-alerts" />
+      </div>
     </section>
   );
 }

@@ -1,3 +1,4 @@
+// v0.6 — 2026-12-13 — only released episodes render; otherwise a YouTube subscribe card.
 import { series, type Episode } from "@/lib/series";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -42,11 +43,32 @@ function EpisodeCard({ ep }: { ep: Episode }) {
     );
   }
 
+  return null;
+}
+
+const YOUTUBE_CHANNEL = "https://www.youtube.com/@LocalwithLance";
+
+function SubscribeCard({ title }: { title: string }) {
   return (
-    <div className="rounded-2xl border border-dashed border-navy/20 p-6 bg-white/30">
-      <p className="text-xs uppercase tracking-wide text-camel font-semibold">{ep.description}</p>
-      <h3 className="font-display text-lg text-navy mt-1">{ep.title}</h3>
-      <p className="text-sm text-navy/50 mt-3">Coming Soon</p>
+    <a
+      href={`${YOUTUBE_CHANNEL}?sub_confirmation=1`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group block rounded-2xl border border-navy/10 p-6 bg-white/60 hover:border-navy/30 transition-colors sm:col-span-2"
+    >
+      <p className="text-xs uppercase tracking-wide text-camel font-semibold">&#9654; YouTube</p>
+      <h3 className="font-display text-xl text-navy mt-1">{title} episodes post on YouTube first</h3>
+      <p className="text-sm text-navy/65 mt-1">Subscribe to Local with Lance so you catch the next one.</p>
+      <span className="inline-block mt-3 text-sm font-semibold text-terracotta group-hover:text-navy">Subscribe &rarr;</span>
+    </a>
+  );
+}
+
+function EpisodeGrid({ eps, title }: { eps: Episode[]; title: string }) {
+  const released = eps.filter((e) => e.youtubeId);
+  return (
+    <div className="grid sm:grid-cols-2 gap-5">
+      {released.length ? released.map((ep) => <EpisodeCard key={ep.title} ep={ep} />) : <SubscribeCard title={title} />}
     </div>
   );
 }
@@ -78,11 +100,7 @@ export default async function SeriesPage({
         <>
           <div className="mt-14">
             <h2 className="font-display text-2xl text-navy mb-5">Buyer&apos;s Academy</h2>
-            <div className="grid sm:grid-cols-2 gap-5">
-              {buyerEps.map((ep) => (
-                <EpisodeCard key={ep.title} ep={ep} />
-              ))}
-            </div>
+            <EpisodeGrid eps={buyerEps} title={"Buyer\u2019s Academy"} />
             <Link
               href="/realestate/buyers-guide"
               className="inline-block mt-5 text-sm font-semibold text-terracotta"
@@ -92,11 +110,7 @@ export default async function SeriesPage({
           </div>
           <div className="mt-14">
             <h2 className="font-display text-2xl text-navy mb-5">Seller&apos;s Academy</h2>
-            <div className="grid sm:grid-cols-2 gap-5">
-              {sellerEps.map((ep) => (
-                <EpisodeCard key={ep.title} ep={ep} />
-              ))}
-            </div>
+            <EpisodeGrid eps={sellerEps} title={"Seller\u2019s Academy"} />
             <Link
               href="/realestate/sellers-guide"
               className="inline-block mt-5 text-sm font-semibold text-terracotta"
@@ -106,10 +120,8 @@ export default async function SeriesPage({
           </div>
         </>
       ) : (
-        <div className="mt-14 grid sm:grid-cols-2 gap-5">
-          {item.episodes.map((ep) => (
-            <EpisodeCard key={ep.title} ep={ep} />
-          ))}
+        <div className="mt-14">
+          <EpisodeGrid eps={item.episodes} title={item.title} />
         </div>
       )}
 

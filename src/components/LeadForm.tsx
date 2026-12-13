@@ -1,4 +1,5 @@
 "use client";
+// v0.6 — 2026-12-13 — honeypot + page URL sent with each lead.
 
 import { useState } from "react";
 
@@ -15,7 +16,7 @@ export default function LeadForm({ source = "contact" }: { source?: string }) {
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, source }),
+        body: JSON.stringify({ ...data, source, pageUrl: window.location.href }),
       });
       if (!res.ok) throw new Error("Request failed");
       setStatus("sent");
@@ -35,7 +36,15 @@ export default function LeadForm({ source = "contact" }: { source?: string }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-4">
+    <form onSubmit={handleSubmit} className="relative grid gap-4">
+      {/* Honeypot: hidden from people, bots fill it and get silently dropped. */}
+      <input
+        name="company"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-0 w-0 opacity-0"
+      />
       <input
         name="name"
         required
@@ -69,7 +78,7 @@ export default function LeadForm({ source = "contact" }: { source?: string }) {
         {status === "sending" ? "Sending\u2026" : "Send to Lance"}
       </button>
       {status === "error" && (
-        <p className="text-sm text-terracotta">Something went wrong &mdash; try again or email lancea141@gmail.com directly.</p>
+        <p className="text-sm text-terracotta">Something went wrong &mdash; please call or text Lance at <a href="tel:+18018605225" className="underline">(801) 860-5225</a>.</p>
       )}
     </form>
   );

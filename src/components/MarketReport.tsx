@@ -1,7 +1,8 @@
+// v0.6 — 2026-12-13 — native market report + embedded monthly video.
 // v0.5 — 2026-10-27 — native market report rendered from pipeline data.json.
 import Link from "next/link";
 import type { MarketArea } from "@/lib/marketAreas";
-import { cmaRows, monthLabel, type Confidence, type MarketEdition } from "@/lib/marketData";
+import { cmaRows, editionVideoId, monthLabel, type Confidence, type MarketEdition } from "@/lib/marketData";
 
 const money = (v: number) => "$" + Math.round(v).toLocaleString("en-US");
 const moneyK = (v: number) =>
@@ -91,6 +92,7 @@ export default function MarketReport({
   const base = `/realestate/market-report/${area.slug}`;
   const rows = data.cm ? cmaRows(data.cm) : [];
   const short = data.farmShort || area.name;
+  const videoId = editionVideoId(area, data);
 
   return (
     <article className="bg-white">
@@ -147,6 +149,29 @@ export default function MarketReport({
           </div>
         </div>
       </section>
+
+      {/* Monthly video */}
+      {videoId && (
+        <section id="video" className="border-t border-line scroll-mt-24">
+          <div className="max-w-4xl mx-auto px-5 sm:px-8 py-10">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy/55">&#9654; Watch</p>
+            <h2 className="font-display font-bold text-3xl text-navy mt-1 mb-5">
+              Lance walks through the {data.reportMonth} numbers
+            </h2>
+            <div className="aspect-video rounded-[4px] overflow-hidden bg-navy">
+              <iframe
+                className="w-full h-full"
+                src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`}
+                title={`${area.name} market report, ${data.reportMonth}`}
+                loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Trend */}
       {data.trend.length > 1 && (

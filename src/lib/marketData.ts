@@ -69,6 +69,8 @@ export type MarketEdition = {
   trend: TrendPoint[];
   segments: Segment[];
   cm?: CmaModel;
+  /** v0.6: optional per-edition YouTube video (URL or ID) published by the pipeline. */
+  video?: string;
 };
 
 const MONTH_KEY = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -94,7 +96,7 @@ function monthKeyFromLabel(label: string | undefined): string | undefined {
 }
 
 function normalize(raw: Record<string, unknown>, fallbackKey?: string): MarketEdition | null {
-  const r = raw as Partial<MarketEdition> & { reportMonthKey?: string };
+  const r = raw as Partial<MarketEdition> & { reportMonthKey?: string; videoUrl?: string; youtubeId?: string };
   const monthKey = r.reportMonthKey || fallbackKey || monthKeyFromLabel(r.reportMonth);
   if (!monthKey || typeof r.index !== "number" || !Array.isArray(r.segments)) return null;
   return {
@@ -116,6 +118,7 @@ function normalize(raw: Record<string, unknown>, fallbackKey?: string): MarketEd
     trend: Array.isArray(r.trend) ? r.trend : [],
     segments: r.segments.filter((s) => s && s.n > 0),
     cm: r.cm && typeof r.cm.r2 === "number" ? r.cm : undefined,
+    video: r.videoUrl || r.youtubeId || undefined,
   };
 }
 
@@ -215,4 +218,19 @@ export function cmaRows(cm: CmaModel): CmaRow[] {
     { field: "½ baths", adjustment: signed(cm.hb), confidence: bath.confidence, note: "0.50 × the full-bath rate; same confidence." },
     { field: "Bedrooms", adjustment: "$0", confidence: "low", note: "Do not adjust. Bedrooms are priced inside square footage." },
   ];
+}
+
+// ---- Video ---------------------------------------------------------------
+// v0.6: accepts watch / youtu.be / shorts / embed / live URLs or a bare ID.
+export function youtubeId(input: string | undefined): string | null {
+  if (!input) return null;
+  const v = input.trim();
+  if (/^[\w-]{11}$/.test(v)) return v;
+  const m = v.match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})/);
+  return m ? m[1] : null;
+}
+
+/** The video for one edition: pipeline data.json first, then marketAreas.videos. */
+export function editionVideoId(area: MarketArea, d: MarketEdition): string | null {
+  return youtubeId(d.video) ?? youtubeId(area.videos?.[d.monthKey]);
 }

@@ -13,13 +13,7 @@ export default function TestimonialCard({ t }: { t: Testimonial }) {
             allowFullScreen
           />
         </div>
-      ) : (
-        <div className="aspect-video bg-navy/5 flex items-center justify-center">
-          <span className="text-xs uppercase tracking-wide text-camel font-semibold">
-            Video Coming Soon
-          </span>
-        </div>
-      )}
+      ) : null}
       <div className="p-6">
         <p className="text-xs uppercase tracking-wide text-camel font-semibold mb-2">{t.role}</p>
         <p className="text-navy/80 leading-relaxed italic">&ldquo;{t.quote}&rdquo;</p>

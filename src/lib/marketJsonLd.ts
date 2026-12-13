@@ -3,7 +3,9 @@
 import type { MarketArea } from "@/lib/marketAreas";
 import type { MarketEdition } from "@/lib/marketData";
 
-const SITE = "https://homesbylance.com";
+import { SITE_URL } from "@/lib/site";
+
+const SITE = SITE_URL;
 
 export function datasetJsonLd(area: MarketArea, d: MarketEdition, path: string) {
   const [y, m] = d.monthKey.split("-").map(Number);
