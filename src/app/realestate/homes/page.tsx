@@ -4,6 +4,7 @@ import LeadForm from "@/components/LeadForm";
 export const metadata: Metadata = {
   title: "Search Homes",
   description: "Search homes for sale in Traverse Mountain and Lehi, UT.",
+  alternates: { canonical: "/realestate/homes" },
 };
 
 export default function Homes() {
