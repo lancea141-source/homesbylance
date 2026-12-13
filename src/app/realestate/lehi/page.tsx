@@ -48,7 +48,7 @@ export default async function LehiGuide() {
           body: (
             <>
               <p>
-                <strong>Traverse Mountain</strong> — hillside neighborhoods on the north end with views, trails and
+                <strong>Traverse Mountain</strong>{" "}— hillside neighborhoods on the north end with views, trails and
                 some of the area&apos;s newest construction. It&apos;s Lance&apos;s home turf;{" "}
                 <Link href="/realestate/traverse-mountain" className="text-terracotta font-semibold">see the Traverse Mountain guide</Link>.
               </p>

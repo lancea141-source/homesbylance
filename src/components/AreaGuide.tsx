@@ -57,7 +57,7 @@ export default function AreaGuide({
               ))}
             </div>
             <Link href={report} className="inline-block mt-5 text-sm font-semibold text-terracotta hover:text-navy">
-              Full {area.name} market report &rarr;
+              Full {area.name}{" "}market report &rarr;
             </Link>
           </div>
         </section>

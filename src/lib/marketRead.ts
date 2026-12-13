@@ -2,10 +2,9 @@
 // written deterministically from the edition's own numbers (no AI, no guessing),
 // so every report page has real prose for search engines and readers.
 import type { MarketEdition } from "@/lib/marketData";
-import { monthLabel } from "@/lib/marketData";
 
 const usd = (v: number) => "$" + Math.round(v).toLocaleString("en-US");
-const pct1 = (v: number) => `${Math.abs(v).toFixed(1)}%`;
+const pct1 = (v: number) => `${Math.abs(v).toFixed(1)}%`; // used for sale-to-list gap
 
 function indexPhrase(i: number) {
   if (i >= 60) return "a strong seller's market";
@@ -19,16 +18,6 @@ function supplyPhrase(moi: number) {
   if (moi < 5) return "fairly balanced inventory";
   if (moi < 7) return "inventory building toward balance";
   return "plenty of inventory to choose from";
-}
-
-/** Year-over-year change in the monthly median, using the trend series (>= 3 sales per month). */
-function priceTrend(d: MarketEdition): { change: number; from: string; to: string } | null {
-  const pts = d.trend.filter((t) => t.medPrice > 0 && t.n >= 3);
-  if (pts.length < 6) return null;
-  const first = pts[0];
-  const last = pts[pts.length - 1];
-  if (first.month === last.month) return null;
-  return { change: ((last.medPrice - first.medPrice) / first.medPrice) * 100, from: first.month, to: last.month };
 }
 
 export function marketRead(areaName: string, d: MarketEdition): string[] {
@@ -51,26 +40,21 @@ export function marketRead(areaName: string, d: MarketEdition): string[] {
       `That's ${d.sales12} sales over the past twelve months.`
   );
 
-  const t = priceTrend(d);
+  // Segments are trailing-12-month counts (see the segment table note).
   const seg = [...d.segments].sort((a, b) => b.n - a.n)[0];
   const parts: string[] = [];
-  if (t) {
-    const dir = t.change >= 0.5 ? "up" : t.change <= -0.5 ? "down" : "roughly flat";
+  if (seg && seg.n >= 5) {
     parts.push(
-      dir === "roughly flat"
-        ? `The monthly median has held roughly flat from ${monthLabel(t.from)} to ${monthLabel(t.to)}.`
-        : `The monthly median is ${dir} ${pct1(t.change)} from ${monthLabel(t.from)} to ${monthLabel(t.to)}.`
+      `Over the past year the most active segment was ${seg.label.toLowerCase()}: ${seg.n} sales at a median of ${usd(seg.medPrice)}, typically ${Math.round(seg.medDom)} days on market.`
     );
   }
-  if (seg && seg.n >= 3) {
-    parts.push(
-      `The most active segment was ${seg.label.toLowerCase()} (${seg.n} sales, median ${usd(seg.medPrice)}, ${Math.round(seg.medDom)} days on market).`
-    );
-  }
-  if (d.index >= 50) {
-    parts.push("Sellers who price to the adjusted comps below are still selling quickly; buyers should expect competition on well-priced homes.");
+  // Advice follows what buyers and sellers actually feel: pace and supply.
+  if (d.moi < 4 && dom <= 30) {
+    parts.push("Well-priced homes are going quickly; buyers should be ready to move, and sellers who price to the adjusted comps below are in a strong spot.");
+  } else if (d.moi >= 6 || dom >= 60) {
+    parts.push("Homes are taking longer to sell, which gives buyers room to negotiate on price, repairs and concessions. Sellers should price to the adjusted comps below rather than last year's highs.");
   } else {
-    parts.push("Buyers have more room to negotiate on price, repairs and concessions; sellers should price to the adjusted comps below rather than last year's highs.");
+    parts.push("It's a fairly balanced market: pricing right matters more than timing. The CMA adjustment table below shows what features are actually worth here.");
   }
   out.push(parts.join(" "));
 
