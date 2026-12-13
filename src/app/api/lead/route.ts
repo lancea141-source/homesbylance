@@ -1,3 +1,4 @@
+// v0.6.1 — 2026-12-13 — env keys trimmed; key-prefix sanity logging.
 // v0.6 — 2026-12-13 — lead capture: Supabase (system of record) + Resend email alert.
 //
 // Env vars (Vercel → Settings → Environment Variables, Production + Preview):
@@ -14,9 +15,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { SITE_HOST } from "@/lib/site";
 
-const SUPABASE_URL = process.env.SUPABASE_URL?.replace(/\/+$/, "");
-const SUPABASE_KEY = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
-const RESEND_API_KEY = process.env.RESEND_API_KEY;
+const SUPABASE_URL = process.env.SUPABASE_URL?.trim().replace(/\/+$/, "");
+// v0.6.1: trim — a pasted key with a trailing space/newline is rejected as "invalid".
+const SUPABASE_KEY = (process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY)?.trim();
+const RESEND_API_KEY = process.env.RESEND_API_KEY?.trim();
 const LEAD_ALERT_EMAILS = (process.env.LEAD_ALERT_EMAILS ?? "")
   .split(",")
   .map((s) => s.trim())
@@ -153,6 +155,11 @@ export async function POST(req: NextRequest) {
     console.error("LEAD NOT DELIVERED — no lead channels configured:", JSON.stringify(lead));
     return NextResponse.json({ ok: true });
   }
+
+  if (SUPABASE_KEY && !/^(sb_secret_|eyJ)/.test(SUPABASE_KEY))
+    console.error("SUPABASE_SECRET_KEY looks wrong: expected sb_secret_… (did a publishable or masked key get pasted?)");
+  if (RESEND_API_KEY && !RESEND_API_KEY.startsWith("re_"))
+    console.error("RESEND_API_KEY looks wrong: expected re_…");
 
   const results = await Promise.allSettled(channels.map((c) => c.run()));
   results.forEach((r, i) => {
