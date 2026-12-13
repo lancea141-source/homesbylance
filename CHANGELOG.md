@@ -1,0 +1,39 @@
+# Changelog — Local with Lance (localwithlance.com)
+
+Status words used across these docs: **Planned · In progress · Implemented · Tested · Deployed · Verified in production · Blocked**.
+"Implemented" means the code exists. It is not "Verified in production" until someone has checked the live site.
+
+## v0.7.1 — 2026-12-13 (branch `v0.7.1-reports`)
+- Reports on the website now show Lance's full GitHub Pages report design (Market Direction, The Deal, Reading the Two Numbers, $/sqft by segment, pricing model, charts) via a style-isolated embed. Native view kept as automatic fallback.
+- New pages: `/realestate/market-report/{area}/cma-adjustments` and `/{area}/{YYYY-MM}/cma-adjustments` — the CMA adjustment table for every area and every archived month.
+- Report links rewritten to website routes; the report's Google Form "real number" link now goes to the site's valuation form (one lead destination).
+- Market Index labels unified in `src/lib/marketLabels.ts` using the pipeline v48 bands (Balanced = 45–55). Fixes "50 = Leaning sellers".
+- Pipeline version removed from the consumer-facing report header.
+- Market Read rewritten: What's happening · What's behind it · For buyers · For sellers. Every figure names its period; no invented causes.
+- Data flags: stale data (≥3 months old), single-month sales < 5, 3-month sales < 5.
+- "Lance's Take" manual commentary per report (`src/content/commentary.ts`) — survives pipeline updates; can replace the auto read.
+- Breadcrumb structured data on report pages.
+- Home valuation form: property address + selling timeframe; leads table gained `property_address`, `timeframe`; alert email subject shows the address.
+- Project docs: PROJECT_STATUS, ROADMAP, CHANGELOG, KNOWN_ISSUES, docs/pipeline-data-spec.md.
+
+## v0.7 — 2026-12-13 (PR #13) — Deployed
+- IndexNow + `/api/reports-published` (page refresh + search-engine ping after each publish).
+- Sitemap with real last-modified dates.
+- RealEstateAgent schema (service areas, Google Business Profile), branded share images, VideoObject markup.
+- Lehi and Draper guides; Traverse Mountain guide upgraded; full Utah Buyer's Guide.
+- GitHub automation in `tm-market-update` (PR #1, seo-sync v1.0): canonical tags → website, video links → data.json, site ping.
+
+## v0.6.1 — 2026-12-13 (PR #12) — Verified in production
+- Lead env keys trimmed; migration grants service_role.
+
+## v0.6 — 2026-12-13 (PR #11) — Verified in production
+- Launched on localwithlance.com (homesbylance.com 308 → localwithlance.com).
+- Lead capture: Supabase + Resend email alert (verified with a live test lead).
+- Fixed site-wide canonical bug (every page pointed at the homepage).
+- Draper, Herriman, Logan reports; placeholder cleanup.
+
+## v0.5 — 2026-10-27 (PR #10)
+- Native market reports from pipeline data.json with monthly archive.
+
+## v0.4 / v0.4.1 — 2026-10-27
+- White redesign, Barlow type, YouTube playlist links.
