@@ -1,11 +1,10 @@
-// v0.7 — 2026-12-13 — Market Read prose + VideoObject JSON-LD.
+// v0.7.1 — 2026-12-13 — now the fallback view only (ReportShell owns read + video); v48 labels; no version in header.
 // v0.6 — 2026-12-13 — native market report + embedded monthly video.
 // v0.5 — 2026-10-27 — native market report rendered from pipeline data.json.
 import Link from "next/link";
 import type { MarketArea } from "@/lib/marketAreas";
-import { cmaRows, editionVideoId, monthLabel, type Confidence, type MarketEdition } from "@/lib/marketData";
-import { marketRead } from "@/lib/marketRead";
-import { SITE_URL } from "@/lib/site";
+import { cmaRows, monthLabel, type Confidence, type MarketEdition } from "@/lib/marketData";
+import { indexBand } from "@/lib/marketLabels";
 
 const money = (v: number) => "$" + Math.round(v).toLocaleString("en-US");
 const moneyK = (v: number) =>
@@ -19,13 +18,8 @@ const CONFIDENCE: Record<Confidence, { label: string; dot: string }> = {
   none: { label: "", dot: "bg-line" },
 };
 
-// Same zones as indexLabel in pipeline.gs.
-function indexLabel(i: number) {
-  if (i >= 60) return "Strong seller's market";
-  if (i >= 50) return "Leaning sellers";
-  if (i >= 40) return "Leaning buyers";
-  return "Buyer's market";
-}
+// v0.7.1: labels come from marketLabels.ts (v48 bands; 50 = balanced).
+const indexLabel = (i: number) => indexBand(i).label;
 
 function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
@@ -95,22 +89,6 @@ export default function MarketReport({
   const base = `/realestate/market-report/${area.slug}`;
   const rows = data.cm ? cmaRows(data.cm) : [];
   const short = data.farmShort || area.name;
-  const videoId = editionVideoId(area, data);
-  const read = marketRead(area.name, data);
-  const [vy, vm] = data.monthKey.split("-").map(Number);
-  const videoLd = videoId
-    ? {
-        "@context": "https://schema.org",
-        "@type": "VideoObject",
-        name: `${area.name} Market Report, ${data.reportMonth}`,
-        description: `Lance Anderson walks through the ${data.reportMonth} housing numbers for ${area.name}, ${area.region}: Market Index ${data.index}/100, median price, days on market and the CMA adjustment table.`,
-        thumbnailUrl: [`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`],
-        uploadDate: new Date(Date.UTC(vy, vm, 1)).toISOString().slice(0, 10),
-        embedUrl: `https://www.youtube.com/embed/${videoId}`,
-        contentUrl: `https://www.youtube.com/watch?v=${videoId}`,
-        publisher: { "@type": "RealEstateAgent", name: "Lance Anderson", url: SITE_URL },
-      }
-    : null;
 
   return (
     <article className="bg-white">
@@ -127,7 +105,7 @@ export default function MarketReport({
         </h1>
         <p className="font-display font-semibold text-2xl sm:text-3xl text-terracotta mt-2">{data.reportMonth}</p>
         <p className="text-sm text-navy/55 mt-3">
-          As of {data.updated} &middot; pipeline {data.version} &middot; aggregate MLS data (WFRMLS)
+          As of {data.updated} &middot; aggregate MLS data (WFRMLS)
         </p>
         {!isLatest && editions[0] && (
           <p className="mt-4 text-sm bg-navy/[0.04] border border-line rounded-[4px] px-4 py-3 text-navy/80">
@@ -167,46 +145,6 @@ export default function MarketReport({
           </div>
         </div>
       </section>
-
-      {/* Market Read — v0.7 */}
-      <section id="market-read" className="border-t border-line scroll-mt-24">
-        <div className="max-w-3xl mx-auto px-5 sm:px-8 py-10">
-          <h2 className="font-display font-bold text-3xl text-navy mb-4">
-            Market read: {area.name}, {data.reportMonth}
-          </h2>
-          <div className="space-y-4 text-lg text-navy/80 leading-relaxed">
-            {read.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Monthly video */}
-      {videoLd && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videoLd) }} />
-      )}
-      {videoId && (
-        <section id="video" className="border-t border-line scroll-mt-24">
-          <div className="max-w-4xl mx-auto px-5 sm:px-8 py-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy/55">&#9654; Watch</p>
-            <h2 className="font-display font-bold text-3xl text-navy mt-1 mb-5">
-              Lance walks through the {data.reportMonth} numbers
-            </h2>
-            <div className="aspect-video rounded-[4px] overflow-hidden bg-navy">
-              <iframe
-                className="w-full h-full"
-                src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`}
-                title={`${area.name} market report, ${data.reportMonth}`}
-                loading="lazy"
-                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-              />
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* Trend */}
       {data.trend.length > 1 && (

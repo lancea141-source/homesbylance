@@ -1,3 +1,4 @@
+// v0.7.1 — 2026-12-13 — latest report now shows Lance's full report design (ReportShell + embed).
 // v0.5 — 2026-10-27 — latest market report, rendered natively from the
 // pipeline's data.json (no more iframe of the GitHub Pages report).
 import Link from "next/link";
@@ -5,7 +6,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { marketAreas } from "@/lib/marketAreas";
 import { getLatestEdition, hasMarketData, listEditions } from "@/lib/marketData";
-import MarketReport from "@/components/MarketReport";
+import ReportShell from "@/components/ReportShell";
+import { getReportHtml } from "@/lib/reportEmbed";
 import { datasetJsonLd } from "@/lib/marketJsonLd";
 
 export const revalidate = 3600;
@@ -45,7 +47,10 @@ export default async function MarketAreaReport({
   if (hasMarketData(item)) {
     const latest = await getLatestEdition(item);
     if (latest) {
-      const editions = await listEditions(item, latest.monthKey);
+      const [editions, embed] = await Promise.all([
+        listEditions(item, latest.monthKey),
+        getReportHtml(item, null, "market"),
+      ]);
       return (
         <>
           <script
@@ -54,7 +59,7 @@ export default async function MarketAreaReport({
               __html: JSON.stringify(datasetJsonLd(item, latest, `/realestate/market-report/${item.slug}`)),
             }}
           />
-          <MarketReport area={item} data={latest} editions={editions} isLatest />
+          <ReportShell area={item} data={latest} month={null} kind="market" embed={embed} editions={editions} />
         </>
       );
     }

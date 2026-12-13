@@ -1,3 +1,4 @@
+// v0.7.1 — 2026-12-13 — editions show Lance's full report design (ReportShell + embed).
 // v0.5 — 2026-10-27 — permanent monthly edition of an area's market report,
 // e.g. /realestate/market-report/traverse-mountain/2026-09.
 // Each edition reads its own frozen history/YYYY-MM/data.json, so numbers
@@ -6,7 +7,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { marketAreas } from "@/lib/marketAreas";
 import { getEdition, getLatestEdition, hasMarketData, isMonthKey, listEditions } from "@/lib/marketData";
-import MarketReport from "@/components/MarketReport";
+import ReportShell from "@/components/ReportShell";
+import { getReportHtml } from "@/lib/reportEmbed";
 import { datasetJsonLd } from "@/lib/marketJsonLd";
 
 export const revalidate = 3600;
@@ -53,8 +55,10 @@ export default async function MarketEditionPage({
 
   const data = await getEdition(item, month);
   if (!data) notFound();
-  const editions = await listEditions(item, latest?.monthKey ?? month);
-  const isLatest = latest?.monthKey === month;
+  const [editions, embed] = await Promise.all([
+    listEditions(item, latest?.monthKey ?? month),
+    getReportHtml(item, month, "market"),
+  ]);
 
   return (
     <>
@@ -64,7 +68,7 @@ export default async function MarketEditionPage({
           __html: JSON.stringify(datasetJsonLd(item, data, `/realestate/market-report/${item.slug}/${month}`)),
         }}
       />
-      <MarketReport area={item} data={data} editions={editions} isLatest={isLatest} />
+      <ReportShell area={item} data={data} month={month} kind="market" embed={embed} editions={editions} />
     </>
   );
 }
