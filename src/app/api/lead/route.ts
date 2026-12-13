@@ -1,3 +1,4 @@
+// v0.7.1 — 2026-12-13 — property_address + timeframe (home valuation form).
 // v0.6.1 — 2026-12-13 — env keys trimmed; key-prefix sanity logging.
 // v0.6 — 2026-12-13 — lead capture: Supabase (system of record) + Resend email alert.
 //
@@ -36,6 +37,8 @@ type Lead = {
   name: string;
   email: string;
   phone: string;
+  property_address: string;
+  timeframe: string;
   message: string;
   source: string;
   page_url: string;
@@ -71,6 +74,8 @@ async function sendAlert(lead: Lead): Promise<void> {
     ["Name", lead.name],
     ["Email", lead.email],
     ["Phone", lead.phone || "—"],
+    ...(lead.property_address ? ([["Property", lead.property_address]] as [string, string][]) : []),
+    ...(lead.timeframe ? ([["Timeframe", lead.timeframe]] as [string, string][]) : []),
     ["Source", lead.source],
     ["Page", lead.page_url || "—"],
     ["Message", lead.message || "—"],
@@ -102,7 +107,9 @@ async function sendAlert(lead: Lead): Promise<void> {
       from: LEAD_FROM_EMAIL,
       to: LEAD_ALERT_EMAILS,
       reply_to: lead.email,
-      subject: `New lead: ${lead.name} (${lead.source})`,
+      subject: lead.property_address
+        ? `Home value request: ${lead.property_address} (${lead.name})`
+        : `New lead: ${lead.name} (${lead.source})`,
       html,
       text,
     }),
@@ -134,6 +141,8 @@ export async function POST(req: NextRequest) {
     name: clip(body.name, 120),
     email: clip(body.email, 200).toLowerCase(),
     phone: clip(body.phone, 40),
+    property_address: clip(body.address, 200),
+    timeframe: clip(body.timeframe, 60),
     message: clip(body.message, 4000),
     source: clip(body.source, 80) || "website",
     page_url: clip(body.pageUrl, 500),

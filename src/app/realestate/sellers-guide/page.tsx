@@ -1,9 +1,11 @@
+// v0.7.1 — 2026-12-13 — home valuation form: property address + timeframe.
 import type { Metadata } from "next";
 import LeadForm from "@/components/LeadForm";
 
 export const metadata: Metadata = {
   title: "What's My Home Worth",
   description: "A real, hyperlocal home valuation from Lance Anderson \u2014 not a canned estimate.",
+  alternates: { canonical: "/realestate/sellers-guide" },
 };
 
 export default function SellersGuide() {
@@ -17,7 +19,9 @@ export default function SellersGuide() {
         Skip the algorithm. Get a real, hyperlocal valuation based on what&apos;s actually
         happening on your street &mdash; from an agent who works this market every day.
       </p>
-      <LeadForm source="sellers-guide" />
+      <div id="home-value" className="scroll-mt-24">
+        <LeadForm source="home-valuation" variant="valuation" />
+      </div>
     </section>
   );
 }
