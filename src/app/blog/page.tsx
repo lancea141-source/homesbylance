@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Journal",
   description:
     "The latest from Local with Lance: monthly market reports for Traverse Mountain, Lehi and Utah County, plus local video series.",
+  alternates: { canonical: "/blog" },
 };
 
 export default async function Blog() {

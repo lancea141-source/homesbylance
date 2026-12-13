@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Market Report",
   description:
     "Monthly hyperlocal housing market reports for Traverse Mountain, Lehi, Saratoga Springs, Draper, Herriman and Logan, UT, built from MLS sales data.",
+  alternates: { canonical: "/realestate/market-report" },
 };
 
 const groups = [

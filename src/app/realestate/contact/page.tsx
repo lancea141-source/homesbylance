@@ -4,6 +4,7 @@ import LeadForm from "@/components/LeadForm";
 export const metadata: Metadata = {
   title: "Contact Lance",
   description: "Get in touch with Lance Anderson, Realtor, Traverse Mountain & Lehi, UT.",
+  alternates: { canonical: "/realestate/contact" },
 };
 
 export default function Contact() {

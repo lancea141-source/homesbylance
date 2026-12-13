@@ -6,6 +6,7 @@ import TestimonialCard from "@/components/TestimonialCard";
 export const metadata: Metadata = {
   title: "Testimonials",
   description: "Hear directly from Lance Anderson's buyers and sellers in Traverse Mountain and Lehi, UT.",
+  alternates: { canonical: "/testimonials" },
 };
 
 export default function Testimonials() {

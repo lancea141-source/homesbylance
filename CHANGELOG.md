@@ -3,7 +3,11 @@
 Status words used across these docs: **Planned · In progress · Implemented · Tested · Deployed · Verified in production · Blocked**.
 "Implemented" means the code exists. It is not "Verified in production" until someone has checked the live site.
 
-## v0.7.1 — 2026-12-13 (branch `v0.7.1-reports`)
+## v0.7.2 — 2026-12-13
+- Canonical tags on the 9 older pages that lacked them (series, blog, methodology, testimonials, real estate hub, homes, contact, market-report hub, each series page).
+- PROJECT_STATUS.md with the homepage proposal.
+
+## v0.7.1 — 2026-12-13 (PR #14) — Verified in production
 - Reports on the website now show Lance's full GitHub Pages report design (Market Direction, The Deal, Reading the Two Numbers, $/sqft by segment, pricing model, charts) via a style-isolated embed. Native view kept as automatic fallback.
 - New pages: `/realestate/market-report/{area}/cma-adjustments` and `/{area}/{YYYY-MM}/cma-adjustments` — the CMA adjustment table for every area and every archived month.
 - Report links rewritten to website routes; the report's Google Form "real number" link now goes to the site's valuation form (one lead destination).

@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "The Series",
   description:
     "Every Local with Lance series — Utah real estate, investing, and lifestyle content, from every angle Lance actually lives.",
+  alternates: { canonical: "/series" },
 };
 
 export default function SeriesPage() {

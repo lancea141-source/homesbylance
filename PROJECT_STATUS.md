@@ -1,0 +1,43 @@
+# Project status — Local with Lance (localwithlance.com)
+
+**Current version:** v0.7.2 · 2026-12-13
+**Repo:** lancea141-source/homesbylance · **Host:** Vercel `homesbylance` · **Data:** lancea141-source/tm-market-update (GitHub Pages, pipeline v48.2.5)
+
+## What's live (verified in production 2026-12-13)
+| Area | Status |
+|---|---|
+| localwithlance.com (homesbylance.com + www → 308) | Verified in production |
+| Search Console (domain property, sitemap 64→68 URLs) · Bing (imported, sitemap) | Verified |
+| IndexNow (key file + publish ping, 200/202 responses) | Verified |
+| seo-sync GitHub Action: 57 report pages canonical → localwithlance.com, TM video → data.json, site refresh | Verified (run 49149204120) |
+| Reports in Lance's full design: 6 areas, every archived month, market + CMA tables | Verified |
+| v48 Market Index labels; pipeline version hidden; Market Read with labeled periods + data flags | Verified |
+| Lead capture: 7 forms (contact, buyer's guide, homes alerts, Lehi/Draper/TM guides, home value with address + timeframe) → Supabase + email to both inboxes | Verified; test rows deleted |
+| Internal links: 68 sitemap pages + 116 linked paths, 0 broken | Verified |
+| Canonical on every page | v0.7.2 (verifying) |
+
+## Most recent change
+v0.7.2 — canonical tags added to 9 older pages (series, blog, methodology, testimonials, real estate hub, homes, contact, market-report hub, each series page).
+
+## Queued next
+1. **Option B** — Lance updates the pipeline per `docs/pipeline-data-spec.md` (v49). Then the site renders Direction / The Deal / flags natively.
+2. **Homepage (Phase 5)** — proposal below; needs Lance's review before any build.
+3. **Academies (Phase 6)** — architecture per ROADMAP.md, content supplied by Lance.
+
+## Homepage proposal (Phase 5) — for review, not built
+Order, top to bottom:
+1. **Hero:** "Traverse Mountain & Lehi real estate, run by the numbers." Headshot, one line on the engineer background, two buttons: *What's my home worth?* · *Latest market report*.
+2. **Live market strip:** TM + Lehi Market Index (v48 band), months of supply, median price, "data through" month. Auto-updates from the pipeline.
+3. **This month's video** (TM or Lehi, whichever is newest).
+4. **Proof:** Top 500 × 3, review count + 3 individual client quotes (needs Lance's approved quotes), Google Business link.
+5. **Learn:** Buyer's / Seller's / Investor's Academy cards (once Phase 6 exists; until then, the guides).
+6. **Neighborhoods:** TM, Lehi, Saratoga Springs, Draper, Herriman cards → guide + report.
+7. **Contact:** call/text + short form. No pop-ups.
+Open questions: which testimonials to use; is "The Series" (jerky, peaches, etc.) still on the homepage or moved to a lifestyle section?
+
+## Needs Lance
+- Add `SUPABASE_SECRET_KEY` + `RESEND_API_KEY` to the **Preview** environment in Vercel (optional; enables form tests on previews).
+- Delete `NEXT_PUBLIC_BUILD_MODE` in Production when ready to hide the build banner.
+- Refresh pipeline data: Draper (Sep), Herriman (Sep/Oct history), Eagle Mountain / Stansbury / Tooele (July).
+- Pipeline v49 (Option B) in the Market Reports project.
+- Approve homepage proposal; supply testimonials.

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Real Estate",
   description: "Buy or sell in Traverse Mountain and Lehi, UT with Lance Anderson, Realtor (URE/WFRMLS).",
+  alternates: { canonical: "/realestate" },
 };
 
 const links = [

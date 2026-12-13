@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "How the Traverse Mountain Market Report Is Built | Lance the Realtor",
   description:
     "An open look at the data, sample sizes, and confidence levels behind Lance Anderson's Traverse Mountain market reports and home value estimates.",
+  alternates: { canonical: "/methodology" },
 };
 
 const faqs = [
