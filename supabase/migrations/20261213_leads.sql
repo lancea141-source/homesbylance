@@ -24,3 +24,8 @@ create index if not exists leads_email_idx on public.leads (lower(email));
 -- RLS on with no policies: anon/public keys can't read or write.
 -- The website writes with the server-only secret key, which bypasses RLS.
 alter table public.leads enable row level security;
+
+-- Projects created with "Grant API access to new tables automatically" OFF
+-- need an explicit grant so the server-side secret key can insert via the Data API.
+grant usage on schema public to service_role;
+grant select, insert, update on public.leads to service_role;
