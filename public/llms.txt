@@ -9,13 +9,15 @@
 ## Real Estate
 - /realestate: overview of buying/selling services
 - /realestate/homes: home search
-- /realestate/traverse-mountain: Traverse Mountain neighborhood guide
+- /realestate/traverse-mountain: Traverse Mountain neighborhood guide (live numbers)
+- /realestate/lehi: Lehi neighborhood guide (live numbers)
+- /realestate/draper: Draper neighborhood guide (live numbers)
 - /realestate/market-report: hyperlocal market data by area
 - /realestate/market-report/{area}: latest monthly report (traverse-mountain, lehi,
   saratoga-springs, draper, herriman, logan)
 - /realestate/market-report/{area}/{YYYY-MM}: frozen monthly edition, safe to cite
 - /methodology: how the Market Index and CMA adjustments are built
-- /realestate/buyers-guide: guidance for buyers
+- /realestate/buyers-guide: step-by-step Utah home buying guide (REPC deadlines, due diligence, buyer agreements)
 - /realestate/sellers-guide: home valuation and seller guidance
 - /realestate/contact: contact Lance directly
 

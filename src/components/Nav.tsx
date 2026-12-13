@@ -12,6 +12,7 @@ const PILLARS: Pillar[] = [
     href: "/realestate/homes",
     children: [
       { label: "Home Search", href: "/realestate/homes" },
+      { label: "Buyer's Guide", href: "/realestate/buyers-guide" },
       { label: "Buyer's Academy", href: "https://www.youtube.com/playlist?list=PLBibnW-4Owew" },
       { label: "New Construction", href: "/series/builders" },
       { label: "Neighborhoods", href: "/series/neighborhoods" },
@@ -44,6 +45,8 @@ const PILLARS: Pillar[] = [
       { label: "Market Reports", href: "/realestate/market-report" },
       { label: "Market Report Videos", href: "https://www.youtube.com/playlist?list=PLK8tY-dftL7g" },
       { label: "Traverse Mountain", href: "/realestate/traverse-mountain" },
+      { label: "Lehi Guide", href: "/realestate/lehi" },
+      { label: "Draper Guide", href: "/realestate/draper" },
       { label: "Market Index", href: "https://lancea141-source.github.io/utah-housing-intelligence" },
       { label: "Utah Housing Intelligence", href: "https://lancea141-source.github.io/utah-housing-intelligence" },
     ],

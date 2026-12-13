@@ -1,8 +1,11 @@
+// v0.7 — 2026-12-13 — Market Read prose + VideoObject JSON-LD.
 // v0.6 — 2026-12-13 — native market report + embedded monthly video.
 // v0.5 — 2026-10-27 — native market report rendered from pipeline data.json.
 import Link from "next/link";
 import type { MarketArea } from "@/lib/marketAreas";
 import { cmaRows, editionVideoId, monthLabel, type Confidence, type MarketEdition } from "@/lib/marketData";
+import { marketRead } from "@/lib/marketRead";
+import { SITE_URL } from "@/lib/site";
 
 const money = (v: number) => "$" + Math.round(v).toLocaleString("en-US");
 const moneyK = (v: number) =>
@@ -93,6 +96,21 @@ export default function MarketReport({
   const rows = data.cm ? cmaRows(data.cm) : [];
   const short = data.farmShort || area.name;
   const videoId = editionVideoId(area, data);
+  const read = marketRead(area.name, data);
+  const [vy, vm] = data.monthKey.split("-").map(Number);
+  const videoLd = videoId
+    ? {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        name: `${area.name} Market Report, ${data.reportMonth}`,
+        description: `Lance Anderson walks through the ${data.reportMonth} housing numbers for ${area.name}, ${area.region}: Market Index ${data.index}/100, median price, days on market and the CMA adjustment table.`,
+        thumbnailUrl: [`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`],
+        uploadDate: new Date(Date.UTC(vy, vm, 1)).toISOString().slice(0, 10),
+        embedUrl: `https://www.youtube.com/embed/${videoId}`,
+        contentUrl: `https://www.youtube.com/watch?v=${videoId}`,
+        publisher: { "@type": "RealEstateAgent", name: "Lance Anderson", url: SITE_URL },
+      }
+    : null;
 
   return (
     <article className="bg-white">
@@ -150,7 +168,24 @@ export default function MarketReport({
         </div>
       </section>
 
+      {/* Market Read — v0.7 */}
+      <section id="market-read" className="border-t border-line scroll-mt-24">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8 py-10">
+          <h2 className="font-display font-bold text-3xl text-navy mb-4">
+            Market read: {area.name}, {data.reportMonth}
+          </h2>
+          <div className="space-y-4 text-lg text-navy/80 leading-relaxed">
+            {read.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Monthly video */}
+      {videoLd && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videoLd) }} />
+      )}
       {videoId && (
         <section id="video" className="border-t border-line scroll-mt-24">
           <div className="max-w-4xl mx-auto px-5 sm:px-8 py-10">

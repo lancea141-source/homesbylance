@@ -4,7 +4,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import BuildBanner from "@/components/BuildBanner";
 import MobileCallBar from "@/components/MobileCallBar";
-import { SITE_URL } from "@/lib/site";
+import { BROKERAGE, GOOGLE_BUSINESS_URL, PHONE_E164, SERVICE_AREAS, SITE_URL, YOUTUBE_URL } from "@/lib/site";
 import "./globals.css";
 
 // v0.4 type system: Barlow Condensed (headlines, matches YouTube thumbnails)
@@ -29,34 +29,45 @@ export const metadata: Metadata = {
   },
   description:
     "Lance Anderson, Realtor (URE/WFRMLS), Traverse Mountain & Lehi, Utah. Hyperlocal market data, neighborhood walkthroughs, and the guy who actually knows Utah.",
+  openGraph: { type: "website", siteName: "Local with Lance", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
   // v0.6: no root canonical — it was inherited by every page and pointed them all at
   // the homepage. Pages that need one set their own; alternate hosts 301 instead.
 };
 
+// v0.7: fuller RealEstateAgent profile — service areas, locality, Google Business Profile.
 const schema = {
   "@context": "https://schema.org",
   "@type": "RealEstateAgent",
+  "@id": `${SITE_URL}/#agent`,
   name: "Lance Anderson",
-  alternateName: "Local with Lance",
+  alternateName: ["Local with Lance", "Lance the Realtor"],
   url: SITE_URL,
   image: `${SITE_URL}/images/lance-headshot.jpg`,
-  telephone: "+1-801-860-5225",
+  logo: `${SITE_URL}/images/lance-the-realtor-logo.png`,
+  telephone: PHONE_E164,
+  priceRange: "$$",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Lehi",
+    addressRegion: "UT",
+    postalCode: "84043",
+    addressCountry: "US",
+  },
+  areaServed: SERVICE_AREAS.map((name) => ({ "@type": "Place", name })),
+  hasMap: GOOGLE_BUSINESS_URL,
   sameAs: [
-    "https://www.youtube.com/@LocalwithLance",
+    GOOGLE_BUSINESS_URL,
+    YOUTUBE_URL,
     "https://www.facebook.com/lance141",
     "https://www.instagram.com/lancea141",
     "https://www.tiktok.com/@lancea141",
     "https://www.linkedin.com/in/lance-anderson-617931b/",
     "https://www.zillow.com/profile/Lance141",
   ],
-  areaServed: [
-    { "@type": "Place", name: "Traverse Mountain, Lehi, UT" },
-    { "@type": "Place", name: "Utah County, UT" },
-  ],
-  memberOf: {
-    "@type": "Organization",
-    name: "UtahRealEstate.com / WFRMLS",
-  },
+  worksFor: { "@type": "RealEstateAgent", name: BROKERAGE },
+  memberOf: { "@type": "Organization", name: "UtahRealEstate.com / WFRMLS" },
+  knowsAbout: ["Traverse Mountain real estate", "Lehi housing market", "Utah County home values", "Comparative market analysis"],
 };
 
 export default function RootLayout({
