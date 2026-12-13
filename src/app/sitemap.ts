@@ -1,10 +1,16 @@
 import type { MetadataRoute } from "next";
 import { series } from "@/lib/series";
 import { marketAreas } from "@/lib/marketAreas";
+import { hasMarketData, listEditions } from "@/lib/marketData";
 
-const base = "https://homesbylance.com";
+import { SITE_URL } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+const base = SITE_URL;
+
+// v0.6 — 2026-12-13 — canonical domain from lib/site + every monthly edition.
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
     "",
     "/series",
@@ -15,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/realestate/buyers-guide",
     "/realestate/sellers-guide",
     "/realestate/contact",
+    "/methodology",
     "/testimonials",
     "/blog",
   ].map((path) => ({
@@ -32,5 +39,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
   }));
 
-  return [...staticRoutes, ...seriesRoutes, ...marketRoutes];
+  const editionRoutes = (
+    await Promise.all(
+      marketAreas.filter(hasMarketData).map(async (a) =>
+        (await listEditions(a)).map((month) => ({
+          url: `${base}/realestate/market-report/${a.slug}/${month}`,
+          lastModified: new Date(`${month}-28T00:00:00Z`),
+        }))
+      )
+    )
+  ).flat();
+
+  return [...staticRoutes, ...seriesRoutes, ...marketRoutes, ...editionRoutes];
 }

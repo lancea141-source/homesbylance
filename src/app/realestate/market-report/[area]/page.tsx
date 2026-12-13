@@ -70,7 +70,7 @@ export default async function MarketAreaReport({
       <p className="text-lg text-navy/75 leading-relaxed mb-8 max-w-2xl">{item.blurb}</p>
       <div className="rounded-[4px] border border-line p-8">
         <p className="text-navy/80 mb-5">
-          Monthly {item.name} data is on the way. Want a real, current read on your street right now?
+          Lance pulls {item.name} numbers on request. Want a real, current read on your street?
         </p>
         <div className="flex flex-wrap gap-3">
           <a

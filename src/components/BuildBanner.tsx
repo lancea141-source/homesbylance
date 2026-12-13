@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { SITE_BUILD_DATE, SITE_VERSION } from "@/lib/site";
 
-// Bump on every release.
-const BUILD_VERSION = "v0.5 · 2026-10-27";
+// v0.6: version comes from lib/site.ts. Bump there on every release.
+const BUILD_VERSION = `${SITE_VERSION} · ${SITE_BUILD_DATE}`;
 
 export default function BuildBanner() {
   const [loadedAt, setLoadedAt] = useState<string | null>(null);
@@ -15,7 +16,10 @@ export default function BuildBanner() {
     setLoadedAt(new Date().toLocaleString());
   }, []);
 
+  // v0.6: never on production, even if NEXT_PUBLIC_BUILD_MODE is left on.
+  // Still shows on Vercel preview deploys and locally when BUILD_MODE=true.
   if (process.env.NEXT_PUBLIC_BUILD_MODE !== "true") return null;
+  if (process.env.NEXT_PUBLIC_VERCEL_ENV === "production") return null;
 
   return (
     <div className="w-full bg-navy text-white text-center text-[11px] font-semibold uppercase tracking-wide py-1.5">

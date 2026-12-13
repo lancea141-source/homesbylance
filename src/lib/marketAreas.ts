@@ -1,3 +1,4 @@
+// v0.6 — 2026-12-13 — added Draper, Herriman, Logan + per-edition video embeds.
 export type MarketArea = {
   slug: string;
   name: string;
@@ -17,6 +18,12 @@ export type MarketArea = {
   dataPath?: string;
   /** YouTube playlist for this area's report videos. */
   videoUrl?: string;
+  /**
+   * v0.6: the YouTube video for each monthly edition, keyed YYYY-MM.
+   * Paste the full YouTube URL (watch, youtu.be or shorts link) or just the ID.
+   * If the pipeline's data.json carries a videoUrl/youtubeId, that wins.
+   */
+  videos?: Record<string, string>;
 };
 
 export const marketAreas: MarketArea[] = [
@@ -30,6 +37,9 @@ export const marketAreas: MarketArea[] = [
     cmaRatesUrl: "https://lancea141-source.github.io/tm-market-update/cma-rates/",
     dataPath: "",
     videoUrl: "https://www.youtube.com/playlist?list=PLK8tY-dftL7g",
+    videos: {
+      // "2026-11": "PASTE the TM Nov 2026 video URL from the TM sheet's yellow 🎥 cell",
+    },
   },
   {
     slug: "lehi",
@@ -57,6 +67,39 @@ export const marketAreas: MarketArea[] = [
     historyUrl: "https://lancea141-source.github.io/tm-market-update/saratoga-springs/history/",
     cmaRatesUrl: "https://lancea141-source.github.io/tm-market-update/saratoga-springs/cma-rates/",
     dataPath: "saratoga-springs/",
+    videoUrl: "https://www.youtube.com/playlist?list=PLK8tY-dftL7g",
+  },
+  {
+    slug: "draper",
+    name: "Draper",
+    region: "Salt Lake County, UT",
+    blurb: "Point of the Mountain neighbor \u2014 foothill estates, Suncrest, and SoJo commuter value.",
+    reportUrl: "https://lancea141-source.github.io/tm-market-update/draper/",
+    historyUrl: "https://lancea141-source.github.io/tm-market-update/draper/history/",
+    cmaRatesUrl: "https://lancea141-source.github.io/tm-market-update/draper/cma-rates/",
+    dataPath: "draper/",
+    videoUrl: "https://www.youtube.com/playlist?list=PLK8tY-dftL7g",
+  },
+  {
+    slug: "herriman",
+    name: "Herriman",
+    region: "Salt Lake County, UT",
+    blurb: "Master-planned growth on the southwest bench \u2014 newer builds and family neighborhoods.",
+    reportUrl: "https://lancea141-source.github.io/tm-market-update/herriman/",
+    historyUrl: "https://lancea141-source.github.io/tm-market-update/herriman/history/",
+    cmaRatesUrl: "https://lancea141-source.github.io/tm-market-update/herriman/cma-rates/",
+    dataPath: "herriman/",
+    videoUrl: "https://www.youtube.com/playlist?list=PLK8tY-dftL7g",
+  },
+  {
+    slug: "logan",
+    name: "Logan",
+    region: "Cache County, UT",
+    blurb: "Cache Valley's hub \u2014 USU, established neighborhoods, and more house for the money.",
+    reportUrl: "https://lancea141-source.github.io/tm-market-update/logan/",
+    historyUrl: "https://lancea141-source.github.io/tm-market-update/logan/history/",
+    cmaRatesUrl: "https://lancea141-source.github.io/tm-market-update/logan/cma-rates/",
+    dataPath: "logan/",
     videoUrl: "https://www.youtube.com/playlist?list=PLK8tY-dftL7g",
   },
   {

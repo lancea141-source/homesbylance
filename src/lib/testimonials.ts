@@ -9,11 +9,10 @@ export type Testimonial = {
 // Add real client testimonials here as they come in. Written quote is
 // required; youtubeId is optional \u2014 leave it off for a text-only card
 // until the video review exists.
-export const testimonials: Testimonial[] = [
-  {
-    name: "Client Name",
-    location: "Traverse Mountain, Lehi",
-    quote: "Add your first testimonial here \u2014 written quote now, video link once it's recorded.",
-    role: "Buyer",
-  },
-];
+// v0.6: placeholder removed — the page shows the Google Reviews block until
+// real quotes are added here (copy them from Google Reviews with permission).
+export const testimonials: Testimonial[] = [];
+
+export const GOOGLE_REVIEWS_URL = "https://share.google/XXTT1EE0G7dCoYuws";
+export const GOOGLE_RATING = "5.0";
+export const GOOGLE_REVIEW_COUNT = 42;

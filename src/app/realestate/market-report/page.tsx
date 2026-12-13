@@ -1,3 +1,4 @@
+// v0.6 — 2026-12-13 — added Salt Lake County + Cache Valley groups.
 // v0.5 — 2026-10-27 — market report hub; live areas show their latest month and Market Index.
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -9,12 +10,14 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Market Report",
   description:
-    "Monthly hyperlocal housing market reports for Traverse Mountain, Lehi and Saratoga Springs, UT, built from MLS sales data.",
+    "Monthly hyperlocal housing market reports for Traverse Mountain, Lehi, Saratoga Springs, Draper, Herriman and Logan, UT, built from MLS sales data.",
 };
 
 const groups = [
   { label: "Primary market", slugs: ["traverse-mountain", "lehi"] },
   { label: "Utah County west", slugs: ["saratoga-springs", "eagle-mountain"] },
+  { label: "Salt Lake County", slugs: ["draper", "herriman"] },
+  { label: "Cache Valley", slugs: ["logan"] },
   { label: "Tooele County", slugs: ["tooele", "stansbury-park"] },
 ];
 
@@ -60,7 +63,7 @@ export default async function MarketReportIndex() {
                     </div>
                     <p className="mt-3 text-sm text-navy/70">{a.blurb}</p>
                     <span className="mt-4 inline-block text-sm font-semibold text-navy group-hover:text-terracotta">
-                      {d ? `${d.reportMonth} report →` : "Coming soon →"}
+                      {d ? `${d.reportMonth} report →` : "Ask Lance for a read →"}
                     </span>
                   </Link>
                 );

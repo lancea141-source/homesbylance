@@ -14,8 +14,8 @@ export default function BuyersGuide() {
         Why Use a Buyer&apos;s Agent in Utah&apos;s Market
       </h1>
       <p className="text-lg text-navy/75 leading-relaxed mb-10">
-        Full guide coming soon. In the meantime, tell Lance what you&apos;re looking for and
-        he&apos;ll walk you through it directly.
+        Tell Lance what you&apos;re looking for and he&apos;ll walk you through it directly: what to
+        offer, where the real value is, and what the numbers say about your target neighborhood.
       </p>
       <LeadForm source="buyers-guide" />
     </section>

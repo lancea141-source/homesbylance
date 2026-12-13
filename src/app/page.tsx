@@ -11,6 +11,8 @@ import LetsTalk from "@/components/LetsTalk";
 // Flip to true once real testimonials are in src/lib/testimonials.
 const SHOW_TESTIMONIALS = false;
 
+export const metadata = { alternates: { canonical: "/" } };
+
 export default function Home() {
   return (
     <>
