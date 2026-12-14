@@ -1,6 +1,6 @@
 # Known issues — Local with Lance
 
-Last updated 2026-12-13 (v0.7.1).
+Last updated 2026-12-14 (v0.7.2).
 
 | # | Issue | Status | Owner | Notes |
 |---|---|---|---|---|
@@ -13,4 +13,7 @@ Last updated 2026-12-13 (v0.7.1).
 | 7 | Videos exist only for Traverse Mountain and Lehi | By design | Lance | Pages without a video show no video box. Paste a link in the sheet's 🎥 cell to add one. |
 | 8 | Repo copy of `pipeline.gs` is v34; live Apps Script is v48.2.5 | Open | Lance | Copy the live script into the Market Reports project/repo when convenient. |
 | 9 | Market Index thresholds in old editions (e.g. Draper Sep 2026) use pre-v48 bands inside the embedded report | Known | — | Site labels always use v48 bands; the embedded page shows what was published. |
+| 11 | Free Vercel (Hobby) plan is non-commercial; Supabase free has no backups | Open — deferred | Lance | Upgrade both before the first private CMA (v0.9). |
+| 12 | Leads have no source attribution (UTM/referrer) | Planned v0.8 | Claude | Small change; worth doing early. |
+| 13 | MLS display rules for private online CMA not yet confirmed in writing | Open | Lance | Email drafted; reminder Dec 14 10:30 AM. |
 | 10 | Google Search Console shows discovered ≠ indexed | Expected | — | Indexing takes days–weeks; track in GSC → Pages. |
