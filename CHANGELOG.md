@@ -3,6 +3,9 @@
 Status words used across these docs: **Planned · In progress · Implemented · Tested · Deployed · Verified in production · Blocked**.
 "Implemented" means the code exists. It is not "Verified in production" until someone has checked the live site.
 
+## Docs — 2026-12-14d (no code changes)
+- Option B recorded (no small-sample suppression); mailbox repo lwl-handoffs noted.
+
 ## Docs — 2026-12-14c (no code changes)
 - docs/net-sheet-spec.md v1.1: 3 worked examples (TM, Lehi TH, Grantsville) from real 2026 closings; proration day count defined (close − Jan 1).
 - Website work reading data.json segments waits for "pipeline v49 is live".

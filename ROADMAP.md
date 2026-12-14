@@ -50,8 +50,9 @@ Immediate business objective: **win more listings and serve those sellers except
 | Videos | Paste link in sheet 🎥 cell | YouTube API |
 | Seller updates | Write in admin | Drafted from metrics, Lance approves |
 
-## Open decision
-- **Under-5 suppression on public reports:** the CMA chat recommends hiding price stats for any segment or month with fewer than 5 sales, so no single sale can be identified. Counts ("Only 3 homes sold") stay. This changes what the existing public reports show, so Lance decides.
+## Decided 2026-12-14
+- **Small samples (Option B):** public reports keep showing price stats when a month or segment has fewer than 5 sales, with the small-sample warning. No suppression. v49 `segments` carry `n` and `smallSample: true` when n < 5.
+- Cross-chat mailbox: `lancea141-source/lwl-handoffs` (private). DECISIONS.md there is the shared decision log.
 
 ## Highest immediate business value
 1. Private CMA first version (v1.0) · 2. Lead attribution + author page (v0.8) · 3. Homepage market section (v0.8) · 4. Pre-listing package (v1.1) · 5. Property sites (v1.2)

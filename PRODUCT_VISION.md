@@ -71,7 +71,7 @@ A printed CMA is generated from the same approved version. Every CMA is versione
 - **Confidence = High / Medium / Low** from: number of passing solds (≥4 = no penalty), average similarity, spread of adjusted values, any "loose match". The reason is shown in one line.
 - **Version stamp on every page and the PDF:** "CMA v2 · Dec 14, 2026 · data through Nov 2026". Older versions are visible to Lance only.
 - **Utah net sheet:** see docs/net-sheet-spec.md. Scenarios = Conservative / Recommended / Optimistic, so the net sheet and the pricing trio always match.
-- **"Your Market" uses the subject's segment** (price band + type) with a sample count on every stat; segments under 5 sales are suppressed or flagged.
+- **"Your Market" uses the subject's segment** (price band + type) with a sample count on every stat; segments under 5 sales are shown with a small-sample warning (Option B, decided 2026-12-14).
 
 ### 6.3 Preparing the home
 Property-specific task list (declutter, clean, repairs, landscaping, staging, lighting, photo prep, showings, disclosures) with photos, notes, priority, owner, due date, status. Tasha previews homes and gives staging recommendations.
