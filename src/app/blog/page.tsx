@@ -1,7 +1,7 @@
 // v0.6 — 2026-12-13 — Journal: latest market report editions + series, until written posts exist.
 import Link from "next/link";
 import type { Metadata } from "next";
-import { marketAreas } from "@/lib/marketAreas";
+import { getMarketAreas } from "@/lib/marketAreas";
 import { getLatestEdition } from "@/lib/marketData";
 import { series } from "@/lib/series";
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default async function Blog() {
   const editions = (
-    await Promise.all(marketAreas.map(async (a) => ({ area: a, d: await getLatestEdition(a) })))
+    await Promise.all((await getMarketAreas()).map(async (a) => ({ area: a, d: await getLatestEdition(a) })))
   ).filter((e) => e.d !== null);
 
   return (

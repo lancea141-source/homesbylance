@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AreaGuide from "@/components/AreaGuide";
-import { marketAreas } from "@/lib/marketAreas";
+import { getArea } from "@/lib/marketAreas";
 import { getLatestEdition } from "@/lib/marketData";
 
 export const revalidate = 3600;
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function TraverseMountain() {
-  const area = marketAreas.find((a) => a.slug === "traverse-mountain")!;
+  const area = (await getArea("traverse-mountain"))!;
   const data = await getLatestEdition(area);
   return (
     <AreaGuide

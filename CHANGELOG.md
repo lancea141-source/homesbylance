@@ -3,6 +3,15 @@
 Status words used across these docs: **Planned · In progress · Implemented · Tested · Deployed · Verified in production · Blocked**.
 "Implemented" means the code exists. It is not "Verified in production" until someone has checked the live site.
 
+## v0.7.3 — 2026-12-14
+- Market list now comes from the pipeline's `areas.json`: all 12 published markets are live (adds Mapleton, Eagle Mountain, Tooele County, Tooele City, Grantsville, Stansbury Park); new or updated markets appear automatically. Hub groups by county; county sub-markets show "Part of …".
+- **Market direction** (pipeline v49 `direction`) shown on each report: verdict, the four measures vs. the same months a year ago, seller/buyer lines, period + sample size.
+- New **Past reports** page per market (`/realestate/market-report/<market>/past-reports`), linked from the hub cards, the report header and the report body; report pages show the 6 most recent.
+- Archive links inside embedded reports point to the Past reports page; links to other markets resolve to the right market.
+- `/api/reports-published` refreshes the market list and CMA pages too.
+- Old `/realestate/market-report/tooele` redirects to Tooele City.
+- seo-sync v1.1 (tm-market-update): reads areas.json; canonicals for CMA and history pages point at the new website pages.
+
 ## Docs — 2026-12-14d (no code changes)
 - Option B recorded (no small-sample suppression); mailbox repo lwl-handoffs noted.
 

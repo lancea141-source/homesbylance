@@ -49,6 +49,30 @@ export type CmaModel = {
   bathGarCorr?: number;
 };
 
+/** v0.7.3: pipeline v49 Market Direction (same months, a year apart; resale only). */
+export type DirectionMeasure = {
+  key: "saleToOriginalList" | "priceCutShare" | "daysToSell" | "vsPriceTrend" | string;
+  now: number | null;
+  yearAgo: number | null;
+  unit: "pct" | "share" | "days" | string;
+  trend: "softer" | "stronger" | "same" | string;
+  typicalCutPct?: number | null;
+  n?: number | null;
+  nYearAgo?: number | null;
+};
+export type Direction = {
+  verdict: string;
+  headline: string;
+  summary: string;
+  measures: DirectionMeasure[];
+  sellers?: string;
+  buyers?: string;
+};
+export type ReportPeriod = {
+  window3?: { start: string; end: string };
+  comparison?: { start: string; end: string; basis?: string };
+};
+
 export type MarketEdition = {
   farmName: string;
   farmShort: string;
@@ -71,6 +95,10 @@ export type MarketEdition = {
   cm?: CmaModel;
   /** v0.6: optional per-edition YouTube video (URL or ID) published by the pipeline. */
   video?: string;
+  /** v0.7.3: v49 blocks (absent on older editions). */
+  direction?: Direction;
+  period?: ReportPeriod;
+  pipelineVersion?: string;
 };
 
 const MONTH_KEY = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -119,6 +147,26 @@ function normalize(raw: Record<string, unknown>, fallbackKey?: string): MarketEd
     segments: r.segments.filter((s) => s && s.n > 0),
     cm: r.cm && typeof r.cm.r2 === "number" ? r.cm : undefined,
     video: r.videoUrl || r.youtubeId || undefined,
+    direction: parseDirection((raw as { direction?: unknown }).direction),
+    period: (raw as { period?: ReportPeriod }).period ?? undefined,
+    pipelineVersion: (raw as { pipelineVersion?: string }).pipelineVersion ?? undefined,
+  };
+}
+
+function parseDirection(v: unknown): Direction | undefined {
+  const d = v as Partial<Direction> | null | undefined;
+  if (!d || typeof d.verdict !== "string" || typeof d.headline !== "string" || !Array.isArray(d.measures)) return undefined;
+  const measures = d.measures.filter(
+    (m): m is DirectionMeasure => !!m && typeof m.key === "string" && (typeof m.now === "number" || m.now === null)
+  );
+  if (!measures.length) return undefined;
+  return {
+    verdict: d.verdict,
+    headline: d.headline,
+    summary: typeof d.summary === "string" ? d.summary : "",
+    measures,
+    sellers: typeof d.sellers === "string" ? d.sellers : undefined,
+    buyers: typeof d.buyers === "string" ? d.buyers : undefined,
   };
 }
 
@@ -172,6 +220,11 @@ function monthRange(from: string, to: string): string[] {
  */
 export async function listEditions(area: MarketArea, latestKey?: string): Promise<string[]> {
   if (!hasMarketData(area)) return [];
+  // v0.7.3: areas.json lists every published month, so no probing needed.
+  if (area.months?.length) {
+    const cap = latestKey ?? area.latestMonth;
+    return area.months.filter((m) => !cap || m <= cap).slice().reverse();
+  }
   const upTo = latestKey ?? (await getLatestEdition(area))?.monthKey;
   if (!upTo) return [];
   const months = monthRange(ARCHIVE_START, upTo);

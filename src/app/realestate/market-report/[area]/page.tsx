@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { marketAreas } from "@/lib/marketAreas";
+import { getArea, getMarketAreas } from "@/lib/marketAreas";
 import { getLatestEdition, hasMarketData, listEditions } from "@/lib/marketData";
 import ReportShell from "@/components/ReportShell";
 import { getReportHtml } from "@/lib/reportEmbed";
@@ -12,8 +12,8 @@ import { datasetJsonLd } from "@/lib/marketJsonLd";
 
 export const revalidate = 3600;
 
-export function generateStaticParams() {
-  return marketAreas.map((a) => ({ area: a.slug }));
+export async function generateStaticParams() {
+  return (await getMarketAreas()).map((a) => ({ area: a.slug }));
 }
 
 export async function generateMetadata({
@@ -22,7 +22,7 @@ export async function generateMetadata({
   params: Promise<{ area: string }>;
 }): Promise<Metadata> {
   const { area } = await params;
-  const item = marketAreas.find((a) => a.slug === area);
+  const item = (await getArea(area));
   if (!item) return {};
   const latest = await getLatestEdition(item);
   const title = latest ? `${item.name} Market Report, ${latest.reportMonth}` : `${item.name} Market Report`;
@@ -41,7 +41,7 @@ export default async function MarketAreaReport({
   params: Promise<{ area: string }>;
 }) {
   const { area } = await params;
-  const item = marketAreas.find((a) => a.slug === area);
+  const item = (await getArea(area));
   if (!item) notFound();
 
   if (hasMarketData(item)) {
@@ -84,16 +84,6 @@ export default async function MarketAreaReport({
           >
             Call Lance (801) 860-5225
           </a>
-          {item.reportUrl && (
-            <a
-              href={item.reportUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block rounded-[3px] border border-navy/20 text-navy px-6 py-3 text-sm font-semibold hover:border-navy transition-colors"
-            >
-              View the current report &rarr;
-            </a>
-          )}
         </div>
       </div>
     </section>
