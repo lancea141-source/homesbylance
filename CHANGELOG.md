@@ -3,6 +3,10 @@
 Status words used across these docs: **Planned · In progress · Implemented · Tested · Deployed · Verified in production · Blocked**.
 "Implemented" means the code exists. It is not "Verified in production" until someone has checked the live site.
 
+## Docs — 2026-12-14b (no code changes)
+- Folded in CMA chat feedback: summary card, confidence rule, version stamps, view log, seller_financials table, Utah net-sheet spec (docs/net-sheet-spec.md), client-page privacy rules.
+- Open decision logged: under-5 suppression on public reports.
+
 ## Docs — 2026-12-14 (no code changes)
 - New: PRODUCT_VISION.md, ARCHITECTURE.md, DATA_MODEL.md, INTEGRATIONS.md.
 - ROADMAP.md rewritten: Lance's 6 decisions, sized sequence (CMA after minimal admin), content tracks, manual-first table.

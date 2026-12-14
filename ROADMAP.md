@@ -20,7 +20,7 @@ Immediate business objective: **win more listings and serve those sellers except
 | Pipeline v49 | Data for everything | 9 data.json blocks, areas.json, GPS, private comps.csv, backfill guard | L (pipeline chat) | — | Approved, awaiting "go" in Market Reports chat |
 | **v0.8** | Quick wins (no login needed) | Lead attribution (UTM/referrer/landing) **S** · Author page /about with Person schema **S** · Homepage "What's happening in your market?" selector **S** · areas.json-driven communities + seo-sync reads manifest **S** · render v49 blocks natively (Direction, Deal, supply, flags) **M** · Academy route + lesson template **S** · public seller net-sheet calculator (shared calc lib) **M** | M | v49 for native blocks | Planned |
 | **v0.9** | Admin + records foundation | Supabase Auth (magic link + 2FA) · `/admin` shell · contacts, properties, property_contacts, access_grants, audit/access logs · comps import → `mls_listings` · market_snapshots import | L | Pro upgrades; v49 comps.csv | Planned |
-| **v1.0** | **Private CMA first version** | `/client/<address>/cma`: Your Home (editable facts), Your Market, comps auto-picked by v49 rules → Lance approves/swaps/adjusts (statistical vs judgment labeled), value range, net sheet, recommendation + video, versioning, PDF from same version | L–XL | v0.9; MLS confirmation recommended | Approved |
+| **v1.0** | **Private CMA first version** | `/client/<address>/cma`: summary card + confidence + version stamp · Your Home (editable facts), Your Market, comps auto-picked by v49 rules → Lance approves/swaps/adjusts (statistical vs judgment labeled), value range, net sheet, recommendation + video, versioning, PDF from same version | L–XL | v0.9; MLS confirmation recommended | Approved |
 | v1.1 | Pre-listing package | Welcome page, video, appointment, seller + property questionnaires → feed CMA | M | v1.0 portal | Approved |
 | v1.2 | Property marketing sites | `/homes/<address>`: photos, video, map, highlights, Owners' notes, open houses, brochure, showing request, QR, schema | M | v0.9 records | Approved |
 | v1.3 | Prep + marketing management | Prep tasks w/ photos, Notes from the Owners + printable cards, marketing checklist, PICK YOUR NEIGHBOR materials | M | v1.2 | Planned |
@@ -49,6 +49,9 @@ Immediate business objective: **win more listings and serve those sellers except
 | Showing feedback | Enter in admin | Parse emails |
 | Videos | Paste link in sheet 🎥 cell | YouTube API |
 | Seller updates | Write in admin | Drafted from metrics, Lance approves |
+
+## Open decision
+- **Under-5 suppression on public reports:** the CMA chat recommends hiding price stats for any segment or month with fewer than 5 sales, so no single sale can be identified. Counts ("Only 3 homes sold") stay. This changes what the existing public reports show, so Lance decides.
 
 ## Highest immediate business value
 1. Private CMA first version (v1.0) · 2. Lead attribution + author page (v0.8) · 3. Homepage market section (v0.8) · 4. Pre-listing package (v1.1) · 5. Property sites (v1.2)
