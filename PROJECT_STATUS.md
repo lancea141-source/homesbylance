@@ -14,15 +14,25 @@
 | v48 Market Index labels; pipeline version hidden; Market Read with labeled periods + data flags | Verified |
 | Lead capture: 7 forms (contact, buyer's guide, homes alerts, Lehi/Draper/TM guides, home value with address + timeframe) → Supabase + email to both inboxes | Verified; test rows deleted |
 | Internal links: 68 sitemap pages + 116 linked paths, 0 broken | Verified |
-| Canonical on every page | v0.7.2 (verifying) |
+| Canonical on every page | Verified (v0.7.2) |
+| TM video + VideoObject on the TM report | Verified |
 
 ## Most recent change
 v0.7.2 — canonical tags added to 9 older pages (series, blog, methodology, testimonials, real estate hub, homes, contact, market-report hub, each series page).
 
+## Product docs (2026-12-14)
+PRODUCT_VISION.md (north star) · ARCHITECTURE.md · DATA_MODEL.md · INTEGRATIONS.md · ROADMAP.md (sequence, sizes, decisions).
+
+## Where things stand
+- **Exists & verified:** see table above.
+- **Needs correction:** stale pipeline areas (KNOWN_ISSUES #1–3); repo pipeline.gs is v34.
+- **Agreed to build:** pipeline v49 → v0.8 quick wins → v0.9 admin/records → v1.0 private CMA (ROADMAP.md).
+- **Future possibilities:** subscriptions, simulator, offers, Relocation, content system, product for other agents.
+
 ## Queued next
-1. **Option B** — Lance updates the pipeline per `docs/pipeline-data-spec.md` (v49). Then the site renders Direction / The Deal / flags natively.
-2. **Homepage (Phase 5)** — proposal below; needs Lance's review before any build.
-3. **Academies (Phase 6)** — architecture per ROADMAP.md, content supplied by Lance.
+1. **Pipeline v49** (Market Reports chat) — data.json blocks, areas.json, GPS, private comps.csv.
+2. **v0.8 quick wins** — lead attribution, author page, homepage market section, native v49 blocks, net-sheet calculator.
+3. **v0.9 → v1.0** — admin/records, then the private CMA.
 
 ## Homepage proposal (Phase 5) — for review, not built
 Order, top to bottom:
@@ -36,6 +46,8 @@ Order, top to bottom:
 Open questions: which testimonials to use; is "The Series" (jerky, peaches, etc.) still on the homepage or moved to a lifestyle section?
 
 ## Needs Lance
+- Send the MLS display-rules email (reminder set for Dec 14, 10:30 AM).
+- Upgrade Vercel Pro + Supabase Pro before v0.9.
 - Add `SUPABASE_SECRET_KEY` + `RESEND_API_KEY` to the **Preview** environment in Vercel (optional; enables form tests on previews).
 - Delete `NEXT_PUBLIC_BUILD_MODE` in Production when ready to hide the build banner.
 - Refresh pipeline data: Draper (Sep), Herriman (Sep/Oct history), Eagle Mountain / Stansbury / Tooele (July).

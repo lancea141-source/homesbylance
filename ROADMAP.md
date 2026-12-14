@@ -1,39 +1,54 @@
 # Roadmap — Local with Lance
 
-Framework: **FOUND → FOLLOWED → HIRED.** Every major page should ATTRACT, CONNECT, TEACH, POSITION or INVITE — and always offer a next step (no pop-ups, no forced registration).
+Last updated 2026-12-14. Vision: PRODUCT_VISION.md · Architecture: ARCHITECTURE.md · Data: DATA_MODEL.md · Integrations: INTEGRATIONS.md
+Status: Idea · Approved · Planned · In development · Implemented · Tested · Deployed · Verified
+Size: S (≤1 session) · M (2–3) · L (a week of sessions) · XL (multi-week)
+Immediate business objective: **win more listings and serve those sellers exceptionally.**
 
-Status: Planned · In progress · Implemented · Tested · Deployed · Verified in production · Blocked
+## Decisions (2026-12-14)
+1. Palette stays Terracotta/Olive/Navy/Camel/Cream.
+2. Vercel Pro + Supabase Pro: wait — **required before the first real private CMA (v0.9)**.
+3. MLS display in private CMA: Lance's position — private one-on-one may show everything; written confirmation requested from UtahRealEstate.com (recommended, not blocking).
+4. Build order: CMA right after a minimal admin/records foundation. **Approved.**
+5. Tasha: no separate login yet (uses Lance's).
+6. Client portal URL: `localwithlance.com/client/<address>`.
 
-## Now — stabilize (v0.7.x)
-| Item | Status |
-|---|---|
-| v0.7 SEO + automation | Deployed — verifying in production |
-| v0.7.1 full report design, CMA pages, labels, Market Read, valuation form, docs | Implemented — preview |
-| Form tests on every lead form | In progress |
+## Sequence
+| Ver | Goal | Items | Size | Depends on | Status |
+|---|---|---|---|---|---|
+| v0.7.x | Stabilize | SEO, reports, forms, docs | — | — | **Verified** |
+| Pipeline v49 | Data for everything | 9 data.json blocks, areas.json, GPS, private comps.csv, backfill guard | L (pipeline chat) | — | Approved, awaiting "go" in Market Reports chat |
+| **v0.8** | Quick wins (no login needed) | Lead attribution (UTM/referrer/landing) **S** · Author page /about with Person schema **S** · Homepage "What's happening in your market?" selector **S** · areas.json-driven communities + seo-sync reads manifest **S** · render v49 blocks natively (Direction, Deal, supply, flags) **M** · Academy route + lesson template **S** · public seller net-sheet calculator (shared calc lib) **M** | M | v49 for native blocks | Planned |
+| **v0.9** | Admin + records foundation | Supabase Auth (magic link + 2FA) · `/admin` shell · contacts, properties, property_contacts, access_grants, audit/access logs · comps import → `mls_listings` · market_snapshots import | L | Pro upgrades; v49 comps.csv | Planned |
+| **v1.0** | **Private CMA first version** | `/client/<address>/cma`: Your Home (editable facts), Your Market, comps auto-picked by v49 rules → Lance approves/swaps/adjusts (statistical vs judgment labeled), value range, net sheet, recommendation + video, versioning, PDF from same version | L–XL | v0.9; MLS confirmation recommended | Approved |
+| v1.1 | Pre-listing package | Welcome page, video, appointment, seller + property questionnaires → feed CMA | M | v1.0 portal | Approved |
+| v1.2 | Property marketing sites | `/homes/<address>`: photos, video, map, highlights, Owners' notes, open houses, brochure, showing request, QR, schema | M | v0.9 records | Approved |
+| v1.3 | Prep + marketing management | Prep tasks w/ photos, Notes from the Owners + printable cards, marketing checklist, PICK YOUR NEIGHBOR materials | M | v1.2 | Planned |
+| v1.4 | Seller dashboard | Manual metrics (source/period/as-of), marketing activity, competition changes, Lance's assessment, first-7-days review, weekly report email | L | v1.3 | Planned |
+| v1.5 | Pricing simulator + competition | Scenario slider, carrying costs vs equity, buyer-alternatives view w/ payment comparison, price-positioning chart | L | v1.0 | Planned |
+| v1.6 | Offers + transaction | Offer comparison + printable, milestones | M | v1.4 | Planned |
+| v1.7 | Subscriptions | Topic subscriptions, consent, monthly email from market data | M | v0.9 | Idea → Approved |
+| v1.8 | Integrations | GA4/GSC panels, YouTube pull, HeyGen drafts, MLS API pull | M each | Licensing per INTEGRATIONS.md | Idea |
+| v2.0 | Business platform | Content production, project tracker in admin, attribution dashboards, homeowner portal | XL | — | Idea |
 
-## Next — Option B: pipeline publishes full report data (v0.8)
-Lance updates the Apps Script in the Market Reports project per `docs/pipeline-data-spec.md`; the site then renders Direction, The Deal, concessions and data-quality flags natively and uses them in the Market Read, homepage and guides. Embed stays as fallback.
+## Parallel content tracks (Lance supplies content; Claude builds pages)
+| Item | Size | Notes |
+|---|---|---|
+| Academies — Buyers/Sellers/Investors lessons | S per lesson | Permanent URLs for QR codes |
+| Question-based pages | S each | e.g., "What is my finished basement worth?" |
+| Public "What makes your home worth more?" demo | M | Uses published cma-rates; illustrative |
+| Guides for more communities | S each | Only with real data + content (no thin pages) |
+| Relocation Center | L | Later |
+| Cost-of-overpricing research | XL | Needs price-change history (v49 comps) |
 
-## Phase 5 — Homepage + neighborhoods (proposal first, no redesign without review)
-- Live market intelligence block (TM + Lehi Index, latest report links).
-- Testimonials: individual client quotes (needs Lance's approved quotes).
-- Academies entry points; "why work with Lance" (engineer, numbers, Top 500 × 3).
-- Guides progressively add: videos, amenities, verified schools, parks/trails, builders, restaurants + Lunch with Lance, FAQs, valuation CTA, reciprocal report links.
-- Goal: #1 resource and listing agent for Traverse Mountain.
+## Manual before automation
+| Need | Manual now | Automate later |
+|---|---|---|
+| Comps | v49 comps.csv | WFRMLS API |
+| Zillow/MLS listing stats | Enter weekly in admin | Only if an API becomes available |
+| Showing feedback | Enter in admin | Parse emails |
+| Videos | Paste link in sheet 🎥 cell | YouTube API |
+| Seller updates | Write in admin | Drafted from metrics, Lance approves |
 
-## Phase 6 — Academies (architecture only; content from Lance + ChatGPT)
-- Routes: `/buyers-academy/[lesson]`, `/sellers-academy/[lesson]`, `/investors-academy/[lesson]` (permanent URLs for QR codes).
-- Lesson schema: id, title, academy, order, description, videoId, thumbnail, article, key takeaways, Lance's Take, FAQs, downloads, related, prev/next, CTA, status, updated, SEO.
-- Content stored as files in the repo (MDX or JSON) first; CMS only if volume demands it.
-- Companion publications: BEFORE YOU BUY / SELL / INVEST.
-
-## Phase 7 — Seller experience ("Marketing gets people to look. Pricing gets people to buy.")
-- Public seller resources (pricing strategy, marketing, staging, first 7 days, offers, net proceeds).
-- Pre-listing package; private CMA page per seller (unlisted + noindex + access link/password).
-- Seller dashboard: manual entry first; MLS data under the WFRMLS vendor agreement; Zillow has no public listing-stats API — confirm licensing before building.
-
-## Phase 8 — Marketing
-FOUND · FOLLOWED · HIRED content plan; every page gets an appropriate next step.
-
-## Phase 9 — Private admin (/admin)
-Project tracker, content production, business metrics (GSC, Bing, YouTube, leads). After the Academies; must not delay production work.
+## Highest immediate business value
+1. Private CMA first version (v1.0) · 2. Lead attribution + author page (v0.8) · 3. Homepage market section (v0.8) · 4. Pre-listing package (v1.1) · 5. Property sites (v1.2)

@@ -3,6 +3,11 @@
 Status words used across these docs: **Planned · In progress · Implemented · Tested · Deployed · Verified in production · Blocked**.
 "Implemented" means the code exists. It is not "Verified in production" until someone has checked the live site.
 
+## Docs — 2026-12-14 (no code changes)
+- New: PRODUCT_VISION.md, ARCHITECTURE.md, DATA_MODEL.md, INTEGRATIONS.md.
+- ROADMAP.md rewritten: Lance's 6 decisions, sized sequence (CMA after minimal admin), content tracks, manual-first table.
+- PROJECT_STATUS.md and KNOWN_ISSUES.md updated.
+
 ## v0.7.2 — 2026-12-13
 - Canonical tags on the 9 older pages that lacked them (series, blog, methodology, testimonials, real estate hub, homes, contact, market-report hub, each series page).
 - PROJECT_STATUS.md with the homepage proposal.
