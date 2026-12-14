@@ -25,11 +25,12 @@ Next change: add `utm_source, utm_medium, utm_campaign, utm_content, referrer, l
 ## CMA
 | Table | Key fields |
 |---|---|
-| cmas | property_id, version, status (draft, presented, superseded, archived), parent_cma_id, market_snapshot_id, effective_date, value_low/high, recommended_strategy, recommendation_text, video_url, presented_at, pdf_path |
+| cmas | property_id, version, status, confidence (high/medium/low), confidence_reason, data_through, pipeline_version, summary jsonb (range, recommended price), (draft, presented, superseded, archived), parent_cma_id, market_snapshot_id, effective_date, value_low/high, recommended_strategy, recommendation_text, video_url, presented_at, pdf_path |
 | cma_comps | cma_id, mls_listing snapshot jsonb (frozen copy), role (sold, active, pending, expired, withdrawn, new-construction), included, weight, similarity_score, distance_mi, lance_note |
 | cma_adjustments | cma_comp_id, feature, amount, basis (statistical \| professional), source_rate, explanation |
 | pricing_scenarios | cma_id, label, list_price, assumptions jsonb (concessions, carrying costs, days hypothetical flag), net_result jsonb |
-| net_sheets | property_id or cma_id, assumptions jsonb, result jsonb, is_estimate true |
+| net_sheets | cma_id, scenario (conservative/recommended/optimistic), price, listing_comp, buyer_comp, concessions, title_policy, settlement_half, tax_proration, hoa_items, repairs, other, carrying_costs, result jsonb, is_estimate true |
+| seller_financials | property_id, contact_id, mortgage payoffs, liens, motivation notes — **most private table; never copied into a CMA snapshot** |
 
 ## Listing lifecycle
 | Table | Key fields |

@@ -50,7 +50,10 @@ Rule: the website never reads comps.csv from GitHub at request time. Comps are i
 - Roles: `owner` (Lance), `client`. Future: `staff`.
 - **Row-level security** on every private table; clients reach rows only through `access_grants` (contact × property × scope, revocable, expiry optional).
 - All private pages render on the server; no private data in static builds, client bundles, public repos, sitemaps or llms.txt. `noindex` + `X-Robots-Tag` as a second layer, never the only one.
-- `access_log` records portal views; `audit_log` records admin changes.
+- `access_log` records portal views ("seller opened v2 on Dec 16"), visible to Lance; `audit_log` records admin changes.
+- Client pages: no third-party analytics or pixels. MLS photos are never stored in a repo.
+- **A JavaScript password check on a static page is not private.** CMA data never lives on GitHub Pages or in any public repo.
+- Seller inputs (payoff, liens, motivation) live only in the private client record (`seller_financials`). Net sheets reference them; any CMA copy shared beyond the seller excludes them.
 - Private files (questionnaires, offers, photos) in private Supabase Storage with expiring signed URLs.
 
 ## 4. Decisions made early (cheap now, expensive later)
@@ -65,7 +68,7 @@ Rule: the website never reads comps.csv from GitHub at request time. Comps are i
 | `org_id` on private tables (future product option, single org now) | Agreed |
 | areas.json manifest drives communities (no per-area code) | Requested in pipeline v49 |
 | Lead attribution (UTM, referrer, landing page) on every lead | Agreed — next build |
-| Shared calculation library used by public tools, CMA and PDFs | Agreed |
+| Shared calculation library used by public tools, CMA and PDFs | Agreed. One TypeScript module on the website. Until v1.0 generates PDFs from the website, the CMA chat's Python builder follows `docs/net-sheet-spec.md` and must match its shared test cases to the dollar. |
 | Upgrade Vercel Pro + Supabase Pro before the first real private CMA | Deferred by Lance until v0.9 |
 
 ## 5. Hosting and environments
