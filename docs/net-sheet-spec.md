@@ -2,6 +2,8 @@
 
 Version 1.1 · 2026-12-14. One formula, two implementations until the website generates the PDFs (v1.0).
 
+**Status:** Verified — the CMA chat's PDF builder matches all 3 test cases to the dollar (2026-12-14). Next: v1.2 when a title company rate card replaces the placeholders.
+
 ## Inputs (all editable; defaults shown)
 | Line | Default |
 |---|---|
