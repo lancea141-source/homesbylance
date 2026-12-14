@@ -1,3 +1,5 @@
+// v0.7.3 — 2026-12-14 — also refreshes the market list (areas.json) and CMA pages, so a
+//   brand-new market appears right after its first publish.
 // v0.7 — 2026-12-13 — called by the Apps Script pipeline right after a publish.
 //   GET/POST /api/reports-published?area=traverse-mountain&month=2026-12
 // 1. Refreshes the cached report pages so the new month shows immediately
@@ -7,8 +9,8 @@
 // Only this site's own URLs can ever be submitted, so it needs no secret:
 // the worst a stranger can do is ask search engines to recrawl our pages.
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
-import { marketAreas } from "@/lib/marketAreas";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { getMarketAreas } from "@/lib/marketAreas";
 import { isMonthKey } from "@/lib/marketData";
 import { INDEXNOW_KEY, SITE_HOST, SITE_URL } from "@/lib/site";
 
@@ -17,17 +19,24 @@ async function handle(req: NextRequest) {
   const areaParam = sp.get("area")?.trim().toLowerCase() || "";
   const month = sp.get("month")?.trim() || "";
 
+  // Refresh the market list first, so a new market in areas.json is known below.
+  revalidateTag("areas", { expire: 0 });
+
   // "all" (or no area) = every area with live data.
   const areas = areaParam && areaParam !== "all"
-    ? marketAreas.filter((a) => a.slug === areaParam)
-    : marketAreas.filter((a) => typeof a.dataPath === "string");
+    ? (await getMarketAreas()).filter((a) => a.slug === areaParam)
+    : (await getMarketAreas()).filter((a) => typeof a.dataPath === "string");
   if (!areas.length) return NextResponse.json({ error: "Unknown area." }, { status: 400 });
   if (month && !isMonthKey(month)) return NextResponse.json({ error: "month must be YYYY-MM." }, { status: 400 });
 
   const paths = new Set<string>(["/realestate/market-report", "/blog", "/sitemap.xml"]);
   for (const a of areas) {
     paths.add(`/realestate/market-report/${a.slug}`);
-    if (month) paths.add(`/realestate/market-report/${a.slug}/${month}`);
+    paths.add(`/realestate/market-report/${a.slug}/cma-adjustments`);
+    if (month) {
+      paths.add(`/realestate/market-report/${a.slug}/${month}`);
+      paths.add(`/realestate/market-report/${a.slug}/${month}/cma-adjustments`);
+    }
   }
   if (areas.some((a) => a.slug === "lehi")) paths.add("/realestate/lehi");
   if (areas.some((a) => a.slug === "draper")) paths.add("/realestate/draper");

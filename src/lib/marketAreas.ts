@@ -1,117 +1,153 @@
+// v0.7.3 — 2026-12-14 — the market list now comes from the pipeline's areas.json,
+// so a market Lance adds or updates in the Market Reports project appears here
+// automatically (within an hour, or immediately after the publish ping).
+// Local extras (blurbs, regions, videos) live in AREA_EXTRAS below.
 // v0.6 — 2026-12-13 — added Draper, Herriman, Logan + per-edition video embeds.
+
 export type MarketArea = {
   slug: string;
   name: string;
   region: string;
   blurb: string;
-  /** URL of a live report published by the Google Sheets pipeline (GitHub Pages, etc). Omit until one exists. */
-  reportUrl?: string;
-  /** URL of the report's past-months archive, if it publishes one. */
-  historyUrl?: string;
-  /** URL of the report's CMA adjustment rates page, if it publishes one. */
-  cmaRatesUrl?: string;
   /**
-   * v0.5: folder of this area inside the tm-market-update GitHub Pages site
-   * ("" = site root). When set, the website renders the report natively from
-   * the pipeline's data.json files instead of embedding the GitHub Pages page.
+   * Folder of this area inside the tm-market-update GitHub Pages site
+   * ("" = site root). Set for every published market.
    */
   dataPath?: string;
+  county?: string;
+  /** Slug of the county report this market belongs to (e.g. tooele-county). */
+  parent?: string;
+  /** YYYY-MM of the newest published month. */
+  latestMonth?: string;
+  /** Every published month (YYYY-MM), from areas.json. */
+  months?: string[];
+  /** Pipeline status for this market. */
+  status?: "live" | "stale" | string;
   /** YouTube playlist for this area's report videos. */
   videoUrl?: string;
   /**
-   * v0.6: the YouTube video for each monthly edition, keyed YYYY-MM.
-   * Paste the full YouTube URL (watch, youtu.be or shorts link) or just the ID.
-   * If the pipeline's data.json carries a videoUrl/youtubeId, that wins.
+   * The YouTube video for each monthly edition, keyed YYYY-MM.
+   * data.json's videoUrl (filled by the seo-sync Action) wins over this.
    */
   videos?: Record<string, string>;
 };
 
-export const marketAreas: MarketArea[] = [
-  {
-    slug: "traverse-mountain",
-    name: "Traverse Mountain",
+type AreasJsonEntry = {
+  slug?: string;
+  name?: string;
+  path?: string;
+  county?: string | null;
+  parent?: string | null;
+  latestMonth?: string | null;
+  months?: string[];
+  status?: string;
+  hasVideo?: boolean;
+};
+
+const PLAYLIST = "https://www.youtube.com/playlist?list=PLK8tY-dftL7g";
+
+/** Website-only details the pipeline doesn't publish. Optional per market. */
+const AREA_EXTRAS: Record<string, Partial<MarketArea>> = {
+  "traverse-mountain": {
     region: "Lehi, UT",
-    blurb: "Lance's home turf \u2014 the tightest, most detailed data on the mountain.",
-    reportUrl: "https://lancea141-source.github.io/tm-market-update/",
-    historyUrl: "https://lancea141-source.github.io/tm-market-update/history/",
-    cmaRatesUrl: "https://lancea141-source.github.io/tm-market-update/cma-rates/",
-    dataPath: "",
-    videoUrl: "https://www.youtube.com/playlist?list=PLK8tY-dftL7g",
-    videos: {
-      // "2026-11": "PASTE the TM Nov 2026 video URL from the TM sheet's yellow 🎥 cell",
-    },
+    blurb: "Lance's home turf — the tightest, most detailed data on the mountain.",
+    videoUrl: PLAYLIST,
   },
-  {
-    slug: "lehi",
-    name: "Lehi",
-    region: "Utah County, UT",
-    blurb: "Silicon Slopes growth, new construction, and established neighborhoods.",
-    reportUrl: "https://lancea141-source.github.io/tm-market-update/lehi/",
-    historyUrl: "https://lancea141-source.github.io/tm-market-update/lehi/history/",
-    cmaRatesUrl: "https://lancea141-source.github.io/tm-market-update/lehi/cma-rates/",
-    dataPath: "lehi/",
-    videoUrl: "https://www.youtube.com/playlist?list=PLK8tY-dftL7g",
-  },
-  {
-    slug: "eagle-mountain",
-    name: "Eagle Mountain",
-    region: "Utah County, UT",
-    blurb: "Fast-growing, price-competitive alternative just west of Lehi.",
-  },
-  {
-    slug: "saratoga-springs",
-    name: "Saratoga Springs",
-    region: "Utah County, UT",
-    blurb: "Lakeside living and new-build inventory on Utah Lake's west shore.",
-    reportUrl: "https://lancea141-source.github.io/tm-market-update/saratoga-springs/",
-    historyUrl: "https://lancea141-source.github.io/tm-market-update/saratoga-springs/history/",
-    cmaRatesUrl: "https://lancea141-source.github.io/tm-market-update/saratoga-springs/cma-rates/",
-    dataPath: "saratoga-springs/",
-    videoUrl: "https://www.youtube.com/playlist?list=PLK8tY-dftL7g",
-  },
-  {
-    slug: "draper",
-    name: "Draper",
-    region: "Salt Lake County, UT",
-    blurb: "Point of the Mountain neighbor \u2014 foothill estates, Suncrest, and SoJo commuter value.",
-    reportUrl: "https://lancea141-source.github.io/tm-market-update/draper/",
-    historyUrl: "https://lancea141-source.github.io/tm-market-update/draper/history/",
-    cmaRatesUrl: "https://lancea141-source.github.io/tm-market-update/draper/cma-rates/",
-    dataPath: "draper/",
-    videoUrl: "https://www.youtube.com/playlist?list=PLK8tY-dftL7g",
-  },
-  {
-    slug: "herriman",
-    name: "Herriman",
-    region: "Salt Lake County, UT",
-    blurb: "Master-planned growth on the southwest bench \u2014 newer builds and family neighborhoods.",
-    reportUrl: "https://lancea141-source.github.io/tm-market-update/herriman/",
-    historyUrl: "https://lancea141-source.github.io/tm-market-update/herriman/history/",
-    cmaRatesUrl: "https://lancea141-source.github.io/tm-market-update/herriman/cma-rates/",
-    dataPath: "herriman/",
-    videoUrl: "https://www.youtube.com/playlist?list=PLK8tY-dftL7g",
-  },
-  {
-    slug: "logan",
-    name: "Logan",
-    region: "Cache County, UT",
-    blurb: "Cache Valley's hub \u2014 USU, established neighborhoods, and more house for the money.",
-    reportUrl: "https://lancea141-source.github.io/tm-market-update/logan/",
-    historyUrl: "https://lancea141-source.github.io/tm-market-update/logan/history/",
-    cmaRatesUrl: "https://lancea141-source.github.io/tm-market-update/logan/cma-rates/",
-    dataPath: "logan/",
-    videoUrl: "https://www.youtube.com/playlist?list=PLK8tY-dftL7g",
-  },
-  {
-    slug: "tooele",
-    name: "Tooele",
-    region: "Tooele County, UT",
-    blurb: "Value and space within commuting range of the Salt Lake Valley.",
-  },
-  {
-    slug: "stansbury-park",
-    name: "Stansbury Park",
-    region: "Tooele County, UT",
-    blurb: "Golf-course community with a tight-knit, established resale market.",
-  },
+  lehi: { blurb: "Silicon Slopes growth, new construction, and established neighborhoods.", videoUrl: PLAYLIST },
+  "eagle-mountain": { blurb: "Fast-growing, price-competitive alternative just west of Lehi." },
+  "saratoga-springs": { blurb: "Lakeside living and new-build inventory on Utah Lake's west shore." },
+  mapleton: { blurb: "Larger lots and a small-town feel at the foot of the mountains in south Utah County." },
+  draper: { blurb: "Point of the Mountain neighbor — foothill estates, Suncrest, and SoJo commuter value." },
+  herriman: { blurb: "Master-planned growth on the southwest bench — newer builds and family neighborhoods." },
+  logan: { blurb: "Cache Valley's hub — USU, established neighborhoods, and more house for the money." },
+  "tooele-county": { blurb: "The whole county in one report — Tooele City, Grantsville, Stansbury Park, Lake Point and more." },
+  "tooele-city": { blurb: "Value and space within commuting range of the Salt Lake Valley." },
+  grantsville: { blurb: "Room to spread out — acreage, horse property and a small-town pace." },
+  "stansbury-park": { blurb: "Golf-course community with a tight-knit, established resale market, plus Lake Point." },
+};
+
+/** Display order: Lance's home markets first, then by county, then by name. */
+const ORDER = ["traverse-mountain", "lehi", "saratoga-springs", "eagle-mountain", "mapleton"];
+
+/** Used only if areas.json can't be read (keeps every existing page working). */
+const FALLBACK: AreasJsonEntry[] = [
+  { slug: "traverse-mountain", name: "Traverse Mountain", path: "", county: "Utah" },
+  { slug: "lehi", name: "Lehi", path: "lehi/", county: "Utah" },
+  { slug: "saratoga-springs", name: "Saratoga Springs", path: "saratoga-springs/", county: "Utah" },
+  { slug: "draper", name: "Draper", path: "draper/", county: "Salt Lake" },
+  { slug: "herriman", name: "Herriman", path: "herriman/", county: "Salt Lake" },
+  { slug: "logan", name: "Logan", path: "logan/", county: "Cache" },
 ];
+
+const MARKET_DATA_BASE = (
+  process.env.MARKET_DATA_BASE || "https://lancea141-source.github.io/tm-market-update"
+).replace(/\/+$/, "");
+
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
+
+function toArea(e: AreasJsonEntry): MarketArea | null {
+  if (!e.slug || !SLUG.test(e.slug) || !e.name || typeof e.path !== "string") return null;
+  if (e.status && e.status !== "live" && e.status !== "stale") return null; // e.g. the compare tool
+  const extras = AREA_EXTRAS[e.slug] ?? {};
+  const county = e.county ?? undefined;
+  return {
+    slug: e.slug,
+    name: e.name,
+    region: extras.region ?? (county ? `${county} County, UT` : "Utah"),
+    blurb: extras.blurb ?? `Monthly housing market numbers for ${e.name}, Utah.`,
+    dataPath: e.path,
+    county,
+    parent: e.parent ?? undefined,
+    latestMonth: e.latestMonth && MONTH.test(e.latestMonth) ? e.latestMonth : undefined,
+    months: Array.isArray(e.months) ? e.months.filter((m) => MONTH.test(m)).sort() : undefined,
+    status: e.status ?? "live",
+    videoUrl: extras.videoUrl,
+    videos: extras.videos,
+  };
+}
+
+function sortAreas(list: MarketArea[]): MarketArea[] {
+  const rank = (a: MarketArea) => {
+    const i = ORDER.indexOf(a.slug);
+    return i === -1 ? ORDER.length : i;
+  };
+  return list.sort(
+    (a, b) =>
+      rank(a) - rank(b) ||
+      (a.county ?? "").localeCompare(b.county ?? "") ||
+      Number(!!a.parent) - Number(!!b.parent) ||
+      a.name.localeCompare(b.name)
+  );
+}
+
+/** Every published market, from the pipeline's areas.json (refreshed hourly). */
+export async function getMarketAreas(): Promise<MarketArea[]> {
+  let entries: AreasJsonEntry[] = FALLBACK;
+  try {
+    const res = await fetch(`${MARKET_DATA_BASE}/areas.json`, { next: { revalidate: 3600, tags: ["areas"] } });
+    if (res.ok) {
+      const json = (await res.json()) as unknown;
+      const list = Array.isArray(json) ? json : (json as { areas?: unknown })?.areas;
+      if (Array.isArray(list) && list.length) entries = list as AreasJsonEntry[];
+    }
+  } catch {
+    // keep the fallback list
+  }
+  const seen = new Set<string>();
+  return sortAreas(
+    entries
+      .map(toArea)
+      .filter((a): a is MarketArea => a !== null && !seen.has(a.slug) && (seen.add(a.slug), true))
+  );
+}
+
+export async function getArea(slug: string): Promise<MarketArea | undefined> {
+  return (await getMarketAreas()).find((a) => a.slug === slug);
+}
+
+/** County label for grouping on the hub page. */
+export function areaGroup(a: MarketArea): string {
+  if (a.slug === "traverse-mountain" || a.slug === "lehi") return "Primary market";
+  return a.county ? `${a.county} County` : "More of Utah";
+}

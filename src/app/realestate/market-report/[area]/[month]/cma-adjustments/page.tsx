@@ -1,7 +1,7 @@
 // v0.7.1 — 2026-12-13 — archived CMA adjustment table for one month (frozen as published).
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { marketAreas } from "@/lib/marketAreas";
+import { getArea } from "@/lib/marketAreas";
 import { getEdition, getLatestEdition, hasMarketData, isMonthKey, listEditions, monthLabel } from "@/lib/marketData";
 import { getReportHtml } from "@/lib/reportEmbed";
 import ReportShell from "@/components/ReportShell";
@@ -15,7 +15,7 @@ export async function generateMetadata({
   params: Promise<{ area: string; month: string }>;
 }): Promise<Metadata> {
   const { area, month } = await params;
-  const item = marketAreas.find((a) => a.slug === area);
+  const item = (await getArea(area));
   if (!item || !isMonthKey(month)) return {};
   return {
     title: `${item.name} CMA Adjustment Table, ${monthLabel(month)}`,
@@ -26,7 +26,7 @@ export async function generateMetadata({
 
 export default async function CmaEdition({ params }: { params: Promise<{ area: string; month: string }> }) {
   const { area, month } = await params;
-  const item = marketAreas.find((a) => a.slug === area);
+  const item = (await getArea(area));
   if (!item || !hasMarketData(item) || !isMonthKey(month)) notFound();
   const latest = await getLatestEdition(item);
   if (latest && month > latest.monthKey) notFound();

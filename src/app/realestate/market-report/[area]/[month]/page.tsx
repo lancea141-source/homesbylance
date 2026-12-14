@@ -5,7 +5,7 @@
 // people have cited never change underneath them.
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { marketAreas } from "@/lib/marketAreas";
+import { getArea, getMarketAreas } from "@/lib/marketAreas";
 import { getEdition, getLatestEdition, hasMarketData, isMonthKey, listEditions } from "@/lib/marketData";
 import ReportShell from "@/components/ReportShell";
 import { getReportHtml } from "@/lib/reportEmbed";
@@ -17,7 +17,7 @@ export const dynamicParams = true;
 
 export async function generateStaticParams() {
   const params: { area: string; month: string }[] = [];
-  for (const a of marketAreas.filter(hasMarketData)) {
+  for (const a of (await getMarketAreas()).filter(hasMarketData)) {
     for (const month of await listEditions(a)) params.push({ area: a.slug, month });
   }
   return params;
@@ -29,7 +29,7 @@ export async function generateMetadata({
   params: Promise<{ area: string; month: string }>;
 }): Promise<Metadata> {
   const { area, month } = await params;
-  const item = marketAreas.find((a) => a.slug === area);
+  const item = (await getArea(area));
   if (!item || !isMonthKey(month)) return {};
   const d = await getEdition(item, month);
   if (!d) return {};
@@ -46,7 +46,7 @@ export default async function MarketEditionPage({
   params: Promise<{ area: string; month: string }>;
 }) {
   const { area, month } = await params;
-  const item = marketAreas.find((a) => a.slug === area);
+  const item = (await getArea(area));
   if (!item || !hasMarketData(item) || !isMonthKey(month)) notFound();
 
   const latest = await getLatestEdition(item);

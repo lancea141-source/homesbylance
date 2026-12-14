@@ -2,7 +2,7 @@
 // (v0.6 stamped every URL with "now", which search engines learn to ignore.)
 import type { MetadataRoute } from "next";
 import { series } from "@/lib/series";
-import { marketAreas } from "@/lib/marketAreas";
+import { getMarketAreas } from "@/lib/marketAreas";
 import { getLatestEdition, hasMarketData, listEditions } from "@/lib/marketData";
 import { SITE_BUILD_DATE, SITE_URL } from "@/lib/site";
 
@@ -21,7 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const built = new Date(`${SITE_BUILD_DATE}T00:00:00Z`);
 
   const latestByArea = Object.fromEntries(
-    await Promise.all(marketAreas.map(async (a) => [a.slug, await getLatestEdition(a)] as const))
+    await Promise.all((await getMarketAreas()).map(async (a) => [a.slug, await getLatestEdition(a)] as const))
   );
   const newestReport = Object.values(latestByArea)
     .filter((d) => d !== null)
@@ -56,7 +56,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.4,
   }));
 
-  const marketRoutes = marketAreas.map((a) => {
+  const marketRoutes = (await getMarketAreas()).map((a) => {
     const d = latestByArea[a.slug];
     return {
       url: `${base}/realestate/market-report/${a.slug}`,
@@ -66,9 +66,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
+  const pastReportRoutes = (await getMarketAreas())
+    .filter((a) => hasMarketData(a) && latestByArea[a.slug])
+    .map((a) => ({
+      url: `${base}/realestate/market-report/${a.slug}/past-reports`,
+      lastModified: publishedOn(latestByArea[a.slug]!.monthKey),
+      priority: 0.5,
+    }));
+
   const editionRoutes = (
     await Promise.all(
-      marketAreas.filter(hasMarketData).map(async (a) =>
+      (await getMarketAreas()).filter(hasMarketData).map(async (a) =>
         (await listEditions(a, latestByArea[a.slug]?.monthKey)).map((month) => ({
           url: `${base}/realestate/market-report/${a.slug}/${month}`,
           lastModified: publishedOn(month),
@@ -78,5 +86,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     )
   ).flat();
 
-  return [...staticRoutes, ...seriesRoutes, ...marketRoutes, ...editionRoutes];
+  return [...staticRoutes, ...seriesRoutes, ...marketRoutes, ...pastReportRoutes, ...editionRoutes];
 }

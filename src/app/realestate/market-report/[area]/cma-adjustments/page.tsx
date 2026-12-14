@@ -1,20 +1,20 @@
 // v0.7.1 — 2026-12-13 — latest CMA adjustment table for an area (Lance's full design).
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { marketAreas } from "@/lib/marketAreas";
+import { getArea, getMarketAreas } from "@/lib/marketAreas";
 import { getLatestEdition, hasMarketData, listEditions } from "@/lib/marketData";
 import { getReportHtml } from "@/lib/reportEmbed";
 import ReportShell from "@/components/ReportShell";
 
 export const revalidate = 3600;
 
-export function generateStaticParams() {
-  return marketAreas.filter(hasMarketData).map((a) => ({ area: a.slug }));
+export async function generateStaticParams() {
+  return (await getMarketAreas()).filter(hasMarketData).map((a) => ({ area: a.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ area: string }> }): Promise<Metadata> {
   const { area } = await params;
-  const item = marketAreas.find((a) => a.slug === area);
+  const item = (await getArea(area));
   if (!item) return {};
   const latest = await getLatestEdition(item);
   return {
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ area: str
 
 export default async function CmaLatest({ params }: { params: Promise<{ area: string }> }) {
   const { area } = await params;
-  const item = marketAreas.find((a) => a.slug === area);
+  const item = (await getArea(area));
   if (!item || !hasMarketData(item)) notFound();
   const latest = await getLatestEdition(item);
   const [editions, embed] = await Promise.all([

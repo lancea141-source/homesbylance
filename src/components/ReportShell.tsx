@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { MarketArea } from "@/lib/marketAreas";
 import { editionVideoId, monthLabel, type MarketEdition } from "@/lib/marketData";
 import { marketRead } from "@/lib/marketRead";
+import MarketDirection from "@/components/MarketDirection";
 import { indexBand } from "@/lib/marketLabels";
 import { sitePath, type ReportHtml, type ReportKind } from "@/lib/reportEmbed";
 import { getCommentary } from "@/content/commentary";
@@ -109,7 +110,7 @@ export default function ReportShell({
         <div className="mt-4 flex flex-wrap items-center gap-2">
           {tab("market", "Market report")}
           {tab("cma", "CMA adjustments")}
-          <a href="#past-reports" className="ml-auto text-sm font-semibold text-terracotta hover:text-navy">Past reports &darr;</a>
+          <Link href={`/realestate/market-report/${area.slug}/past-reports`} className="ml-auto text-sm font-semibold text-terracotta hover:text-navy">Past reports &rarr;</Link>
         </div>
       </header>
 
@@ -152,6 +153,10 @@ export default function ReportShell({
             <p className="mt-1 text-xs text-navy/50">Updated {take.updated}</p>
           </div>
         </section>
+      )}
+
+      {data?.direction && kind === "market" && (
+        <MarketDirection direction={data.direction} period={data.period} areaName={area.name} />
       )}
 
       {read && (
@@ -198,11 +203,11 @@ export default function ReportShell({
       </section>
 
       <section id="past-reports" className="max-w-4xl mx-auto px-5 sm:px-8 py-10 scroll-mt-24">
-        <h2 className="font-display font-bold text-3xl text-navy mb-1">Past {area.name} reports</h2>
+        <h2 className="font-display font-bold text-3xl text-navy mb-1">Recent {area.name} reports</h2>
         <p className="text-sm text-navy/60 mb-4">Every edition stays online exactly as published.</p>
         {editions.length ? (
           <ul className="divide-y divide-line border-y border-line">
-            {[...editions].reverse().map((m) => (
+            {editions.slice(0, 6).map((m) => (
               <li key={m} className="flex flex-wrap items-center justify-between gap-2 py-3">
                 <span className={`font-semibold ${m === monthKey ? "text-terracotta" : "text-navy"}`}>
                   {monthLabel(m)}
@@ -217,6 +222,13 @@ export default function ReportShell({
           </ul>
         ) : (
           <p className="text-navy/60">The first archived edition will appear here next month.</p>
+        )}
+        {editions.length > 0 && (
+          <p className="mt-4">
+            <Link href={`/realestate/market-report/${area.slug}/past-reports`} className="text-sm font-semibold text-terracotta hover:text-navy">
+              All {editions.length} past {area.name} reports &rarr;
+            </Link>
+          </p>
         )}
       </section>
 

@@ -6,7 +6,7 @@
 // works inside a shadow root (isolated from the site's Tailwind styles), heavy inline
 // images are swapped for site assets, and links are rewritten to the website's own
 // routes. Output is plain HTML/CSS (the pipeline pages have no scripts).
-import type { MarketArea } from "@/lib/marketAreas";
+import { getMarketAreas, type MarketArea } from "@/lib/marketAreas";
 import { MARKET_DATA_BASE, MARKET_REVALIDATE_SECONDS } from "@/lib/marketData";
 
 export type ReportKind = "market" | "cma";
@@ -38,10 +38,9 @@ function retargetCss(css: string): string {
     .replace(/(^|[\s,{}>+~(])body\b(?=[\s,{.:#>+~[)])/g, "$1.lwl-doc");
 }
 
-function rewriteLinks(body: string, area: MarketArea, month: string | null, kind: ReportKind): string {
+function rewriteLinks(body: string, area: MarketArea, month: string | null, kind: ReportKind, all: MarketArea[]): string {
   const marketHere = sitePath(area, month, "market");
   const cmaHere = sitePath(area, month, "cma");
-  const ghBase = `${MARKET_DATA_BASE}/${area.dataPath ?? ""}`;
 
   return body.replace(/href="([^"]*)"/g, (_m, href: string) => {
     let h = href;
@@ -50,16 +49,24 @@ function rewriteLinks(body: string, area: MarketArea, month: string | null, kind
     else if (kind === "cma" && (h === "../" || h === "../index.html" || h === "./")) h = marketHere;
     // Archive links: "history/" from the latest page, "../" from a monthly page.
     else if (h === "history/" || h === "history/index.html" || (kind === "market" && month && (h === "../" || h === "../index.html")))
-      h = `${SITE_REPORT_BASE}/${area.slug}#past-reports`;
+      h = `${SITE_REPORT_BASE}/${area.slug}/past-reports`;
     else if (/^https?:\/\/(www\.)?localwithlance\.com/i.test(h)) h = h.replace(/^https?:\/\/(www\.)?localwithlance\.com/i, "") || "/";
-    // Absolute GitHub Pages links for this area → website routes.
-    else if (h.startsWith(ghBase)) {
-      const rest = h.slice(ghBase.length);
-      const m = rest.match(/^history\/(\d{4}-\d{2})\/(cma-rates\/)?/);
-      if (m) h = sitePath(area, m[1], m[2] ? "cma" : "market");
-      else if (rest.startsWith("cma-rates")) h = sitePath(area, null, "cma");
-      else if (rest.startsWith("history")) h = `${SITE_REPORT_BASE}/${area.slug}#past-reports`;
-      else h = sitePath(area, null, "market");
+    // Absolute GitHub Pages links → website routes for whichever market they point at
+    // (longest matching folder wins, so TM at the site root doesn't swallow the others).
+    else if (h.startsWith(`${MARKET_DATA_BASE}/`)) {
+      const target = all
+        .filter((a) => typeof a.dataPath === "string" && h.startsWith(`${MARKET_DATA_BASE}/${a.dataPath}`))
+        .sort((a, b) => (b.dataPath ?? "").length - (a.dataPath ?? "").length)[0];
+      const rest = target ? h.slice(`${MARKET_DATA_BASE}/${target.dataPath}`.length) : "";
+      const isKnown = target && (rest === "" || /^(index\.html|history|cma-rates)/.test(rest));
+      if (target && isKnown) {
+        const m = rest.match(/^history\/(\d{4}-\d{2})\/(cma-rates\/)?/);
+        if (m) h = sitePath(target, m[1], m[2] ? "cma" : "market");
+        else if (rest.startsWith("cma-rates")) h = sitePath(target, null, "cma");
+        else if (rest.startsWith("history")) h = `${SITE_REPORT_BASE}/${target.slug}/past-reports`;
+        else h = sitePath(target, null, "market");
+      }
+      // anything else on GitHub Pages (e.g. the compare tool) stays external
     }
     // The report's "get your real number" Google Form → the site's valuation form,
     // so every lead lands in the same place (Supabase + email alert).
@@ -72,7 +79,7 @@ function rewriteLinks(body: string, area: MarketArea, month: string | null, kind
   });
 }
 
-function prepare(raw: string, area: MarketArea, month: string | null, kind: ReportKind): string | null {
+function prepare(raw: string, area: MarketArea, month: string | null, kind: ReportKind, all: MarketArea[]): string | null {
   const bodyMatch = raw.match(/<body[^>]*>([\s\S]*)<\/body>/i);
   if (!bodyMatch) return null;
   const styles = [...raw.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => retargetCss(m[1])).join("\n");
@@ -82,7 +89,7 @@ function prepare(raw: string, area: MarketArea, month: string | null, kind: Repo
     .replace(/\son[a-z]+="[^"]*"/gi, "")
     // ~280 KB inline headshot on every page → the site's cached image.
     .replace(/src="data:image\/[a-z]+;base64,[^"]{20000,}"/g, 'src="/images/lance-headshot.jpg"');
-  body = rewriteLinks(body, area, month, kind);
+  body = rewriteLinks(body, area, month, kind, all);
 
   const hostCss =
     ":host{display:block}.lwl-doc{background:#F4EDE4;color:#2F3E46;font-family:Georgia,'Times New Roman',serif;" +
@@ -101,8 +108,8 @@ export async function getReportHtml(
   try {
     const res = await fetch(url, { next: { revalidate: MARKET_REVALIDATE_SECONDS } });
     if (!res.ok) return null;
-    const raw = await res.text();
-    const html = prepare(raw, area, month, kind);
+    const [raw, all] = await Promise.all([res.text(), getMarketAreas()]);
+    const html = prepare(raw, area, month, kind, all.length ? all : [area]);
     if (!html) return null;
     const textLength = raw.replace(/<style[\s\S]*?<\/style>/gi, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").length;
     // A stub/empty page is worse than the fallback view.
