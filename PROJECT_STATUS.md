@@ -1,6 +1,6 @@
 # Project status — Local with Lance (localwithlance.com)
 
-**Current version:** v0.7.2 · 2026-12-13
+**Current version:** v0.7.3 · 2026-12-14
 **Repo:** lancea141-source/homesbylance · **Host:** Vercel `homesbylance` · **Data:** lancea141-source/tm-market-update (GitHub Pages, pipeline v48.2.5)
 
 ## What's live (verified in production 2026-12-13)
@@ -16,9 +16,10 @@
 | Internal links: 68 sitemap pages + 116 linked paths, 0 broken | Verified |
 | Canonical on every page | Verified (v0.7.2) |
 | TM video + VideoObject on the TM report | Verified |
+| 12 markets from areas.json, Market direction, Past reports pages (v0.7.3) | Verified |
 
 ## Most recent change
-v0.7.2 — canonical tags added to 9 older pages (series, blog, methodology, testimonials, real estate hub, homes, contact, market-report hub, each series page).
+v0.7.3 — market list comes from the pipeline's areas.json (12 markets live; new ones appear automatically), Market direction on v49 reports, Past reports page per market. seo-sync v1.1 reads areas.json. All verified in production 2026-12-14.
 
 ## Product docs (2026-12-14)
 PRODUCT_VISION.md (north star) · ARCHITECTURE.md · DATA_MODEL.md · INTEGRATIONS.md · ROADMAP.md (sequence, sizes, decisions).
