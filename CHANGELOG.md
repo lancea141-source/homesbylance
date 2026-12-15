@@ -3,6 +3,12 @@
 Status words used across these docs: **Planned · In progress · Implemented · Tested · Deployed · Verified in production · Blocked**.
 "Implemented" means the code exists. It is not "Verified in production" until someone has checked the live site.
 
+## v0.7.4 — 2026-12-14
+- New **/welcome** page (new-client front door): welcome note, "How I work", step-by-step "What happens next" for buyers and sellers, helpful links, how to reach Lance, portal teaser. Not indexed, not in the sitemap.
+- **Welcome graphic v1.0** in Lance's palette with his usual headshot, the logo, an original Wasatch ridgeline, and a QR code: email PNG (1200×630, also the link-preview image), 2× PNG, and a Letter print insert PDF. Files in `/welcome/`.
+- QR codes and links carry `utm_*` tags (print vs email) for v0.8 lead attribution.
+- `docs/welcome-email.md`: Gmail welcome email template. `scripts/welcome-graphic/`: rebuild script.
+
 ## Docs — 2026-12-14e (no code changes)
 - Client journey front doors recorded: /, /before-we-meet, /welcome, /portal.
 
