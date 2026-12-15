@@ -1,9 +1,11 @@
+// v0.7.5 — 2026-12-15 — "What You Can Expect From Me" (Lance's 4 commitments) + "All About You" form.
 // v0.7.4 — 2026-12-14 — /welcome: the "you're now my client" front door.
 // Linked from the welcome email graphic and the printed QR insert. Not indexed
 // (it's for clients, not search), and not in the sitemap.
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import AboutYouForm from "@/components/AboutYouForm";
 import { GOOGLE_BUSINESS_URL, PHONE_DISPLAY, PHONE_E164, YOUTUBE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -99,19 +101,26 @@ export default function Welcome() {
       </section>
 
       <section className="max-w-5xl mx-auto px-5 sm:px-8 py-12">
-        <h2 className="font-display font-bold text-3xl text-navy">How I work</h2>
-        <div className="mt-5 grid sm:grid-cols-3 gap-5">
+        <h2 className="font-display font-bold text-3xl text-navy">What you can expect from me</h2>
+        <div className="mt-5 grid sm:grid-cols-2 gap-5">
           {[
-            ["The numbers come first", "I'm an engineer and a numbers guy. Every price, offer and strategy is backed by real local sales data, and I'll show you the math."],
-            ["You'll always know what's next", "I'll tell you what's happening, what it means, and what we should do. If you have a question, ask. There are no dumb ones."],
-            ["Local, and here for the long run", "I live and work in Lehi. I'm still your Realtor after closing, for questions, home values and your next move."],
-          ].map(([t, d]) => (
+            ["You come first.", "Your goals. Your timeline. Your family. My job is to help you make the best decision for your situation."],
+            ["Then the numbers.", "I'm an engineer. I'm a numbers guy. I love digging into the data. I'll show you the numbers, explain what they mean and help you see your options clearly."],
+            ["You'll always know what's next.", "What's happening? What does it mean? What do we do next? I'll walk you through the entire process. There are no dumb questions!"],
+            ["I'm your Realtor long after closing.", "My clients become like family. Whether it's 2 weeks from now or 10 years from now, if you have a question, need a recommendation or just want to say hi\u2026 Call me!"],
+          ].map(([t, d], i) => (
             <div key={t} className="rounded-[4px] border border-line p-5">
-              <p className="font-semibold text-navy">{t}</p>
-              <p className="mt-2 text-navy/75 leading-relaxed">{d}</p>
+              <p className="font-display font-bold text-2xl text-navy">
+                <span className="text-terracotta mr-2">{i + 1}.</span>
+                {t}
+              </p>
+              <p className="mt-2 text-navy/80 leading-relaxed">{d}</p>
             </div>
           ))}
         </div>
+        <p className="mt-6 text-center font-display font-semibold text-xl text-navy">
+          The better you understand real estate, the better decisions you&rsquo;ll make.
+        </p>
       </section>
 
       <section className="max-w-5xl mx-auto px-5 sm:px-8 py-6 grid md:grid-cols-2 gap-10">
@@ -141,6 +150,27 @@ export default function Welcome() {
               <li>Start a list of upgrades and repairs you&rsquo;ve made, with rough dates and costs</li>
             </ul>
           </div>
+        </div>
+      </section>
+
+      <section id="all-about-you" className="bg-cream scroll-mt-24">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8 py-12">
+          <p className="uppercase tracking-[0.2em] text-xs font-semibold text-olive">All about you</p>
+          <h2 className="font-display font-bold text-3xl text-navy mt-1">Help me get to know you</h2>
+          <p className="mt-3 text-navy/80 leading-relaxed">
+            I&rsquo;d hate to bring you a box of chocolates and find out you don&rsquo;t like chocolate! Answer
+            whatever you&rsquo;d like. Skip the rest. Prefer a quick call? That works too!
+          </p>
+          <div className="mt-6">
+            <AboutYouForm />
+          </div>
+          <p className="mt-5 text-sm text-navy/60">
+            Prefer paper?{" "}
+            <a href="/welcome/all-about-you.pdf" className="font-semibold text-terracotta hover:text-navy">
+              Download the fillable PDF
+            </a>{" "}
+            and bring it when we meet.
+          </p>
         </div>
       </section>
 

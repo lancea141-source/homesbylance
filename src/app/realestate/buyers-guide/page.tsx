@@ -1,7 +1,11 @@
+// v0.7.5 — 2026-12-15 — statewide market box (from areas.json); buyer-agent FAQ: usually seller-paid, always negotiable.
 // v0.7 — 2026-12-13 — full Utah buyer's guide (replaces the one-paragraph placeholder).
 import type { Metadata } from "next";
 import Link from "next/link";
 import LeadForm from "@/components/LeadForm";
+import { getMarketAreas } from "@/lib/marketAreas";
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Utah Home Buyer's Guide — How Buying Works in Lehi & Utah County",
@@ -51,7 +55,7 @@ const steps: { title: string; body: string }[] = [
 const faqs: { q: string; a: string }[] = [
   {
     q: "Do I have to pay my buyer's agent?",
-    a: "It depends on what you negotiate. Your buyer agreement sets the compensation; it can be paid by you, requested from the seller as a concession, or split. Lance covers this up front so there are no surprises.",
+    a: "Usually not out of pocket. My compensation is always negotiable and is set in your buyer agreement. In most of my purchases, I negotiate to have the seller pay it as part of the offer, so my buyers typically don't pay it themselves. If a seller won't, we'll talk through your options before you write an offer (you pay it, it's split, or it's built into the price), so there are no surprises.",
   },
   {
     q: "How much earnest money do I need in Utah?",
@@ -67,7 +71,8 @@ const faqs: { q: string; a: string }[] = [
   },
 ];
 
-export default function BuyersGuide() {
+export default async function BuyersGuide() {
+  const markets = (await getMarketAreas()).filter((a) => a.dataPath !== undefined);
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -101,16 +106,23 @@ export default function BuyersGuide() {
 
       <section className="max-w-3xl mx-auto px-5 sm:px-8 py-8">
         <div className="rounded-[4px] bg-navy text-white p-6">
-          <p className="font-display font-bold text-2xl">Shopping Traverse Mountain or Lehi?</p>
+          <p className="font-display font-bold text-2xl">Shopping anywhere in Utah?</p>
           <p className="mt-1 text-white/80">See what homes are actually selling for before you offer.</p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <Link href="/realestate/market-report/traverse-mountain" className="rounded-[3px] bg-terracotta px-5 py-2.5 text-sm font-semibold hover:bg-white hover:text-navy transition-colors">
-              Traverse Mountain report
-            </Link>
-            <Link href="/realestate/market-report/lehi" className="rounded-[3px] border border-white/40 px-5 py-2.5 text-sm font-semibold hover:bg-white hover:text-navy transition-colors">
-              Lehi report
+          <div className="mt-4">
+            <Link href="/realestate/market-report" className="inline-block rounded-[3px] bg-terracotta px-5 py-2.5 text-sm font-semibold hover:bg-white hover:text-navy transition-colors">
+              Find your market &rarr;
             </Link>
           </div>
+          <p className="mt-4 text-sm leading-relaxed text-white/75">
+            {markets.map((a, i) => (
+              <span key={a.slug}>
+                {i > 0 && <span className="text-camel mx-1.5">&middot;</span>}
+                <Link href={`/realestate/market-report/${a.slug}`} className="hover:text-white underline-offset-2 hover:underline">
+                  {a.name}
+                </Link>
+              </span>
+            ))}
+          </p>
         </div>
       </section>
 
