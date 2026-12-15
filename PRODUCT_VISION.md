@@ -48,6 +48,9 @@ Information is entered once and reused.
 *A beautiful house overpriced is ugly. An ugly house priced right is beautiful.*
 Technology should support informed, collaborative pricing conversations — never decide the price. Statistical models support Lance's judgment; they never set a final list price without his review.
 
+## 5b. Four front doors
+`/` (learn about Lance) · `/before-we-meet` (listing appointment scheduled) · `/welcome` (new client) · `/portal` (monitor the transaction). Details and status: ROADMAP.md → Client journey.
+
 ## 6. The seller journey
 Inquiry → Personalized pre-listing package → Seller questionnaire → Property preview → **Private interactive CMA** → Listing consultation → Preparation & staging → Marketing launch → **Live seller dashboard** → Pricing/strategy reviews → **Offer comparison** → Under contract → Closing → Ongoing homeowner relationship.
 
