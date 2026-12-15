@@ -3,6 +3,12 @@
 Status words used across these docs: **Planned · In progress · Implemented · Tested · Deployed · Verified in production · Blocked**.
 "Implemented" means the code exists. It is not "Verified in production" until someone has checked the live site.
 
+## v0.7.5 — 2026-12-15
+- /welcome: **"What You Can Expect From Me"** (Lance's 4 commitments, client first, then the numbers) replaces "How I work".
+- /welcome: **"All About You" web form** (Lance's 8 questions + photo-sharing permission) → private Supabase table `client_profiles` (RLS, server-only) + email to Lance. Fillable PDF linked for paper.
+- Welcome graphic **v1.1 style A**: white background that blends with the photo, no mountains; email version has a "Get Started" button (no QR); print insert keeps the QR (Bitly QR to come).
+- Buyer's Guide: statewide "Shopping anywhere in Utah?" box listing every market (from areas.json); buyer-agent FAQ now says usually seller-paid, always negotiable.
+
 ## v0.7.4 — 2026-12-14
 - New **/welcome** page (new-client front door): welcome note, "How I work", step-by-step "What happens next" for buyers and sellers, helpful links, how to reach Lance, portal teaser. Not indexed, not in the sitemap.
 - **Welcome graphic v1.0** in Lance's palette with his usual headshot, the logo, an original Wasatch ridgeline, and a QR code: email PNG (1200×630, also the link-preview image), 2× PNG, and a Letter print insert PDF. Files in `/welcome/`.

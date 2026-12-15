@@ -2,8 +2,8 @@
 // localwithlance.com is the canonical domain; homesbylance.com 301s to it.
 export const SITE_URL = "https://localwithlance.com";
 export const SITE_HOST = "localwithlance.com";
-export const SITE_VERSION = "v0.7.4";
-export const SITE_BUILD_DATE = "2026-12-14";
+export const SITE_VERSION = "v0.7.5";
+export const SITE_BUILD_DATE = "2026-12-15";
 
 /** IndexNow key — public by design (also served at /<key>.txt). */
 export const INDEXNOW_KEY = "3019f8cd4c59ab48a5a98f71b4394185";
