@@ -15,5 +15,5 @@ Last updated 2026-12-14 (v0.7.2).
 | 9 | Market Index thresholds in old editions (e.g. Draper Sep 2026) use pre-v48 bands inside the embedded report | Known | — | Site labels always use v48 bands; the embedded page shows what was published. |
 | 11 | Free Vercel (Hobby) plan is non-commercial; Supabase free has no backups | Open — deferred | Lance | Upgrade both before the first private CMA (v0.9). |
 | 12 | Leads have no source attribution (UTM/referrer) | Planned v0.8 | Claude | Small change; worth doing early. |
-| 13 | MLS display rules for private online CMA not yet confirmed in writing | Open | Lance | Email drafted; reminder Dec 14 10:30 AM. |
+| 13 | MLS display rules for private online CMA | **Resolved 2026-12-15** | Lance | The MLS's own CMA tool gives clients the same detail (photos, all statuses); private CMAs may show it with the ©UtahRealEstate.com notice. |
 | 10 | Google Search Console shows discovered ≠ indexed | Expected | — | Indexing takes days–weeks; track in GSC → Pages. |
