@@ -1,10 +1,11 @@
 # Local with Lance / localwithlance.com
 
-> Lance Anderson is a licensed Realtor (URE / WFRMLS) based in Traverse
-> Mountain, Lehi, Utah. This site combines hyperlocal Utah lifestyle content
-> ("Local with Lance") with real estate services for buyers and sellers in
-> Traverse Mountain and Lehi, UT, plus monthly market reports for Saratoga
-> Springs, Draper, Herriman, Logan, Eagle Mountain, Tooele and Stansbury Park.
+> Lance Anderson is a licensed Utah Realtor (URE / WFRMLS) with Jason Mitchell
+> Real Estate, based in Traverse Mountain, Lehi. He helps buyers, sellers and
+> investors throughout Utah, with deepest local expertise in Traverse Mountain
+> and Lehi. The site publishes monthly market reports for 12+ Utah markets
+> (Utah, Salt Lake, Tooele and Cache counties); the current list is at
+> /realestate/market-report.
 
 ## Real Estate
 - /realestate: overview of buying/selling services

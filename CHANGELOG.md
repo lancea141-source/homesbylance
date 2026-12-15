@@ -3,6 +3,11 @@
 Status words used across these docs: **Planned · In progress · Implemented · Tested · Deployed · Verified in production · Blocked**.
 "Implemented" means the code exists. It is not "Verified in production" until someone has checked the live site.
 
+## v0.7.6 — 2026-12-15
+- Statewide brand, Lehi-based (GPT proposal, approved): site title "Local with Lance | Lance Anderson, Utah Realtor®"; description "Based in Lehi, helping buyers, sellers and investors throughout Utah…"; default share image "Utah Real Estate"; homepage line "Based in Lehi. Helping buyers and sellers throughout Utah."
+- Structured data areaServed adds Mapleton, Logan, Tooele, Grantsville, Stansbury Park and Tooele, Cache counties + Utah. Contact page and llms.txt updated.
+- Short link: /about-you → All About You form.
+
 ## v0.7.5 — 2026-12-15
 - /welcome: **"What You Can Expect From Me"** (Lance's 4 commitments, client first, then the numbers) replaces "How I work".
 - /welcome: **"All About You" web form** (Lance's 8 questions + photo-sharing permission) → private Supabase table `client_profiles` (RLS, server-only) + email to Lance. Fillable PDF linked for paper.
