@@ -8,7 +8,7 @@ Immediate business objective: **win more listings and serve those sellers except
 ## Decisions (2026-12-14)
 1. Palette stays Terracotta/Olive/Navy/Camel/Cream.
 2. Vercel Pro + Supabase Pro: wait — **required before the first real private CMA (v0.9)**.
-3. MLS display in private CMA: Lance's position — private one-on-one may show everything; written confirmation requested from UtahRealEstate.com (recommended, not blocking).
+3. MLS display in private CMA: **settled 2026-12-15**. The MLS's own CMA tool already gives clients full detail, so private CMAs may too (with the ©UtahRealEstate.com notice). Shared by **unlisted link, no login**; net sheet off by default, payoff box blank and never saved.
 4. Build order: CMA right after a minimal admin/records foundation. **Approved.**
 5. Tasha: no separate login yet (uses Lance's).
 6. Client portal URL: `localwithlance.com/client/<address>`.

@@ -28,7 +28,8 @@ Gaps vs the vision: no login, no admin, no property/client records, comps not in
 |---|---|---|
 | Public site | `/`, `/realestate/*`, `/blog`, Academies, calculators | Public, indexed |
 | Property marketing sites | `/homes/<address-slug>` | Public, indexed (approved public fields only) |
-| Client portal | `/client/<address-slug>/...` (pre-listing, CMA, dashboard, offers, transaction) | Login required, per-property permission, noindex, not in sitemap |
+| Client pages (CMA, pre-listing) | `/client/<address>-<random code>` | **Unlisted link, no login** (Lance, 2026-12-15): shareable like the MLS PDF; unguessable, noindex, not in sitemap, revocable/resettable, view log, one link per CMA version. No seller-private data on these pages. |
+| Client portal (confidential) | `/portal` → offers, transaction, seller financials | Login required, per-property permission, noindex |
 | Admin | `/admin/...` | Lance only (single user for now; Tasha uses Lance's account — decision 2026-12-14) |
 
 ### Data flow (target)
