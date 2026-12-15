@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+// v0.7.6 — 2026-12-15 — statewide line: "Based in Lehi. Helping buyers and sellers throughout Utah."
 // v0.4 — merged HomeHero + WelcomeHero into a single white hero.
 export default function HomeHero() {
   return (
@@ -12,6 +13,9 @@ export default function HomeHero() {
           </h1>
           <p className="mt-4 text-lg sm:text-xl text-navy/70 max-w-lg mx-auto md:mx-0">
             Turning Real Estate Information into Better Decisions.
+          </p>
+          <p className="mt-3 text-sm font-semibold uppercase tracking-[0.14em] text-olive max-w-lg mx-auto md:mx-0">
+            Based in Lehi. Helping buyers and sellers throughout Utah.
           </p>
 
           <div className="mt-8 h-px w-full max-w-lg bg-line mx-auto md:mx-0" />

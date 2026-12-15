@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
         destination: "/realestate/market-report/traverse-mountain",
         permanent: true,
       },
+      // v0.7.6: short link to the All About You form.
+      { source: "/about-you", destination: "/welcome#all-about-you", permanent: false },
       // v0.7.3: old placeholder slug → the real Tooele City report.
       { source: "/realestate/market-report/tooele", destination: "/realestate/market-report/tooele-city", permanent: true },
       { source: "/realestate/market-report/tooele/:rest*", destination: "/realestate/market-report/tooele-city/:rest*", permanent: true },

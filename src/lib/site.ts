@@ -2,7 +2,7 @@
 // localwithlance.com is the canonical domain; homesbylance.com 301s to it.
 export const SITE_URL = "https://localwithlance.com";
 export const SITE_HOST = "localwithlance.com";
-export const SITE_VERSION = "v0.7.5";
+export const SITE_VERSION = "v0.7.6";
 export const SITE_BUILD_DATE = "2026-12-15";
 
 /** IndexNow key — public by design (also served at /<key>.txt). */
@@ -23,6 +23,14 @@ export const SERVICE_AREAS = [
   "Eagle Mountain, UT",
   "Draper, UT",
   "Herriman, UT",
+  "Mapleton, UT",
+  "Logan, UT",
+  "Tooele, UT",
+  "Grantsville, UT",
+  "Stansbury Park, UT",
   "Utah County, UT",
   "Salt Lake County, UT",
+  "Tooele County, UT",
+  "Cache County, UT",
+  "Utah",
 ];

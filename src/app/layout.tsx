@@ -24,11 +24,12 @@ const barlow = Barlow({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Local with Lance | Lance Anderson, Realtor \u2014 Traverse Mountain & Lehi, UT",
+    // v0.7.6: statewide brand, Lehi-based (GPT proposal approved 2026-12-15).
+    default: "Local with Lance | Lance Anderson, Utah Realtor\u00ae",
     template: "%s | Local with Lance",
   },
   description:
-    "Lance Anderson, Realtor (URE/WFRMLS), Traverse Mountain & Lehi, Utah. Hyperlocal market data, neighborhood walkthroughs, and the guy who actually knows Utah.",
+    "Based in Lehi, helping buyers, sellers and investors throughout Utah. Local market reports, detailed analysis and personal guidance for better decisions.",
   openGraph: { type: "website", siteName: "Local with Lance", locale: "en_US" },
   twitter: { card: "summary_large_image" },
   // v0.6: no root canonical — it was inherited by every page and pointed them all at

@@ -3,7 +3,7 @@ import LeadForm from "@/components/LeadForm";
 
 export const metadata: Metadata = {
   title: "Contact Lance",
-  description: "Get in touch with Lance Anderson, Realtor, Traverse Mountain & Lehi, UT.",
+  description: "Get in touch with Lance Anderson, Utah Realtor based in Lehi, helping buyers and sellers throughout Utah.",
   alternates: { canonical: "/realestate/contact" },
 };
 
