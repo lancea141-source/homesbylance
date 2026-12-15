@@ -13,6 +13,16 @@ Immediate business objective: **win more listings and serve those sellers except
 5. Tasha: no separate login yet (uses Lance's).
 6. Client portal URL: `localwithlance.com/client/<address>`.
 
+## Client journey — front doors (Lance, 2026-12-14)
+| When | Send them to | What it is | Status |
+|---|---|---|---|
+| Someone wants to learn about Lance | `localwithlance.com` | Public site | Live |
+| Someone schedules a listing appointment | `localwithlance.com/before-we-meet` | Pre-listing page (generic now; personalized version = pre-listing package, v1.1) | Planned |
+| Someone becomes a client | `localwithlance.com/welcome` | Welcome page (buyers + sellers), welcome graphic + QR + email template | **Next: v0.7.4** (approved scope; waiting on "go") |
+| Someone wants to monitor their transaction | `localwithlance.com/portal` | Login front door → their private `/client/<address>` pages (CMA, dashboard, offers, transaction) | Planned (v0.9+) |
+
+Every printed piece, email and QR code points to one of these four. They are easy to say out loud and stay the same forever.
+
 ## Sequence
 | Ver | Goal | Items | Size | Depends on | Status |
 |---|---|---|---|---|---|

@@ -3,6 +3,9 @@
 Status words used across these docs: **Planned · In progress · Implemented · Tested · Deployed · Verified in production · Blocked**.
 "Implemented" means the code exists. It is not "Verified in production" until someone has checked the live site.
 
+## Docs — 2026-12-14e (no code changes)
+- Client journey front doors recorded: /, /before-we-meet, /welcome, /portal.
+
 ## v0.7.3 — 2026-12-14
 - Market list now comes from the pipeline's `areas.json`: all 12 published markets are live (adds Mapleton, Eagle Mountain, Tooele County, Tooele City, Grantsville, Stansbury Park); new or updated markets appear automatically. Hub groups by county; county sub-markets show "Part of …".
 - **Market direction** (pipeline v49 `direction`) shown on each report: verdict, the four measures vs. the same months a year ago, seller/buyer lines, period + sample size.
