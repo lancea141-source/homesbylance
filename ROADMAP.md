@@ -13,6 +13,16 @@ Immediate business objective: **win more listings and serve those sellers except
 5. Tasha: no separate login yet (uses Lance's).
 6. Client portal URL: `localwithlance.com/client/<address>`.
 
+## CORE: Search & AI visibility (SEO · AEO · GEO), every release
+Not a phase; it runs through every version. Checklist and monthly AI-visibility log: `docs/visibility-checklist.md`. Every release report ends with an "SEO · AEO · GEO" block.
+| Item | Owner | When | Status |
+|---|---|---|---|
+| About Lance page (story, Top 500 × 3, credentials, Person markup, links to all profiles) | Claude builds; GPT + Lance write | **v0.8** | Approved |
+| Author + dates + methodology on reports, guides, Academy | Claude | v0.8, then every page | Planned |
+| Profile identity check (GBP, Zillow, Realtor.com, LinkedIn, socials) | Lance (checklist §3) | Now | Open |
+| Monthly AI-visibility check (10 prompts × 6 tools) | Lance or a scheduled reminder | First week monthly, from Jan 2027 | Open |
+| Third-party mentions + reviews plan | GPT + Lance | Ongoing | Open |
+
 ## Client journey — front doors (Lance, 2026-12-14)
 | When | Send them to | What it is | Status |
 |---|---|---|---|

@@ -107,7 +107,9 @@ Calculators (public and private, same formulas): seller net, cost of waiting, co
 ## 9. Relationship and subscriptions
 Subscribe by neighborhood, city, property type, price range, new construction, investing, homeownership; eventually a personalized property update. Opt-in consent and one-click unsubscribe.
 
-## 10. Search and AI visibility
+## 10. Search and AI visibility: SEO · AEO · GEO (CORE requirement, 2026-12-28)
+**SEO:** Google shows the site. **AEO:** AI answers questions with Lance's content. **GEO:** AI knows and recommends Lance by name. Built into every page and release, not added later. Checklist: docs/visibility-checklist.md.
+
 Clear authorship and author profile, consistent business identity, structured data, original research, permanent historical archives, published methodology, accurate dates, transcripts, internal linking, canonicals, sitemaps, IndexNow, GSC, Bing, AI-crawler access, AI-citation monitoring. **No thin, auto-generated community pages** — a community page ships only with real data and real content.
 
 ## 11. Measuring success
