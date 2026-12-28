@@ -3,6 +3,9 @@
 Status words used across these docs: **Planned · In progress · Implemented · Tested · Deployed · Verified in production · Blocked**.
 "Implemented" means the code exists. It is not "Verified in production" until someone has checked the live site.
 
+## Docs — 2026-12-28 (no code changes)
+- Search & AI visibility (SEO · AEO · GEO) made a CORE requirement: PRODUCT_VISION §10, ROADMAP core section, new docs/visibility-checklist.md (release block, page checklist, profile identity table, monthly AI prompts). About Lance page approved for v0.8.
+
 ## v0.7.7 — 2026-12-15
 - Site description is now Lance's: "Buying, selling or investing in Utah real estate? I'll help you understand the market, see your options clearly and make the best decision for YOU."
 - Docs: MLS display question resolved; CMA pages shared by unlisted link (no login); net sheet off by default, payoff box blank and never saved.
