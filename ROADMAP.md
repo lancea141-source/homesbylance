@@ -13,6 +13,17 @@ Immediate business objective: **win more listings and serve those sellers except
 5. Tasha: no separate login yet (uses Lance's).
 6. Client portal URL: `localwithlance.com/client/<address>`.
 
+## Direction: "Lance OS", our own client system (Lance, 2026-12-28)
+Our own Follow Up Boss / GoHighLevel-style system, connected to market reports, CMAs and client records. Details: lwl-handoffs DECISIONS.md.
+| Ver | Lance OS piece | Size | Notes |
+|---|---|---|---|
+| v0.8 | Monthly "Your home & your market" email to past clients/sphere + review requests | M | GPT writes voice; Lance supplies client list (private) |
+| v0.9 | Admin: contacts, timeline, tasks, smart lists | L | **Start Twilio account + A2P 10DLC registration** (Lance's own brand, new local number) |
+| v0.9.x | Own two-way texting (threads, templates, consent, STOP) | M–L | Keep reseller GoHighLevel until approved |
+| v1.0 | Private CMA linked to client records | L–XL | |
+| v1.1 | Homeowner digest (Homebot-style): market movement + equity from Lance's last value; value only on request, Lance-reviewed | M | No public automated values |
+| v1.x | Automations: follow-up plans, anniversaries, went-quiet alerts | L | Lance approves client-facing messages |
+
 ## CORE: Search & AI visibility (SEO · AEO · GEO), every release
 Not a phase; it runs through every version. Checklist and monthly AI-visibility log: `docs/visibility-checklist.md`. Every release report ends with an "SEO · AEO · GEO" block.
 | Item | Owner | When | Status |

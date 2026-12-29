@@ -3,6 +3,9 @@
 Status words used across these docs: **Planned · In progress · Implemented · Tested · Deployed · Verified in production · Blocked**.
 "Implemented" means the code exists. It is not "Verified in production" until someone has checked the live site.
 
+## Docs — 2026-12-28b (no code changes)
+- Direction recorded: "Lance OS" (own contacts, texting, homeowner digest, automations), staged v0.8 → v1.x in ROADMAP.
+
 ## Docs — 2026-12-28 (no code changes)
 - Search & AI visibility (SEO · AEO · GEO) made a CORE requirement: PRODUCT_VISION §10, ROADMAP core section, new docs/visibility-checklist.md (release block, page checklist, profile identity table, monthly AI prompts). About Lance page approved for v0.8.
 
